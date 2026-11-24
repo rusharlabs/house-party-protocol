@@ -7,12 +7,16 @@
 
 <p align="center">
   <a href="https://github.com/rusharlabs/house-party-protocol/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rusharlabs/house-party-protocol/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rusharlabs/house-party-protocol/actions/workflows/github-code-scanning/codeql"><img alt="CodeQL" src="https://github.com/rusharlabs/house-party-protocol/actions/workflows/github-code-scanning/codeql/badge.svg"></a>
   <a href="https://github.com/rusharlabs/house-party-protocol/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/rusharlabs/house-party-protocol?color=FF6A00"></a>
-  <a href="https://api.scorecard.dev/projects/github.com/rusharlabs/house-party-protocol?view=readme-badge"><img alt="OpenSSF Scorecard" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2Frusharlabs%2Fhouse-party-protocol%3Fview%3Dreadme-badge&amp;query=%24.score&amp;label=openssf%20scorecard&amp;suffix=%2F10"></a>
-  <a href="https://www.bestpractices.dev/projects/14830"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/14830/badge"></a>
+  <a href="https://pypi.org/project/house-party-protocol/"><img alt="PyPI" src="https://img.shields.io/pypi/v/house-party-protocol"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-0F1113"></a>
-  <a href="#quickstart"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-FF6A00"></a>
+  <a href="#quickstart"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/house-party-protocol"></a>
   <img alt="Claude Code and Codex CLI" src="https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20CLI-F4F1EB">
+  <a href="https://github.com/rusharlabs/house-party-protocol/attestations"><img alt="Build provenance" src="https://img.shields.io/badge/build%20provenance-gh%20attestation%20verify-0F1113"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/rusharlabs/house-party-protocol"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/rusharlabs/house-party-protocol/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/14830"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/14830/badge"></a>
+  <a href="https://github.com/RyanAlberts/best-of-Agent-Harnesses"><img alt="Best of Agent Harnesses" src="https://img.shields.io/badge/%F0%9F%8F%86_Best_of-Agent_Harnesses-5ac4bf"></a>
 </p>
 
 <p align="center"><sub>English &nbsp;·&nbsp; <a href="README.pt-BR.md">Português (Brasil)</a></sub></p>
@@ -20,9 +24,7 @@
 
 # House Party Protocol
 
-**Agent teams under evidence: only what they prove counts as done.**
-Evidence, not trust, for Claude Code and Codex CLI. Waves and lanes split the work, a verdict from
-the builder's own lane or model family is refused, and nothing is verified without recorded evidence.
+**Local-first Python harness for multi-agent coding with Claude Code and Codex CLI: parallel lanes, cross-model maker-checker code review, human approvals bound to artifacts, and a task counts as done only when recorded evidence proves it.**
 
 House Party Protocol (HPP) is a local-first harness for coding agents. It sits around the work
 an agent does in Claude Code or Codex CLI and turns four questions into executable contracts:
@@ -58,7 +60,7 @@ activate host integrations. For the guided batch flow, see [Guided setup](docs/S
   the build if that changes (`tests/test_stdlib_only.py`).
 - **Every terminal capture on this page is rendered from real output.** The command that produced it
   is recorded inside the image file; nothing is drawn by hand.
-- **Releases you can verify.** `SHA256SUMS` on every release, build provenance you check with
+- **Releases you can verify.** `SHA256SUMS` on every release since v2.5.0, build provenance you check with
   `gh attestation verify`, and the OpenSSF Best Practices badge above.
 - **Limits written down.** What the harness does not do is a section of this page:
   [Honest limits](#honest-limits).
@@ -213,7 +215,7 @@ from another lane **and** another model family,
 > **Official sources only.** This project is published at
 > `github.com/rusharlabs/house-party-protocol` and through the Claude Code plugin channel
 > `rusharlabs/house-party-protocol` — nowhere else. A copy under another account, or on a package
-> index this README does not name, is not this project. Every release ships `SHA256SUMS` and
+> index this README does not name, is not this project. Every release since v2.5.0 ships `SHA256SUMS` and
 > every module ships `CHECKSUMS.txt`; see [SECURITY.md](SECURITY.md).
 
 Requirements: Python 3.10 or newer (`pyproject.toml`), `git` on `PATH` for attestation, no
@@ -256,7 +258,7 @@ documented in [docs/SETUP.md](docs/SETUP.md).
 ### Existing CLI-only quickstart
 
 ```bash
-pip install git+https://github.com/rusharlabs/house-party-protocol@v2.15.0
+pip install git+https://github.com/rusharlabs/house-party-protocol@v2.15.1
 hpp doctor
 hpp init --target ../your-repo
 ```
@@ -366,13 +368,13 @@ detects, wires and verifies it. Either way it plans first and applies only on a 
 invocation:
 
 ```bash
-python installers/kit-forge-1.5.6/kit_doctor.py install \
+python installers/kit-forge-1.5.7/kit_doctor.py install \
   --kit frameworks/operator-kit-1.8.7 --host codex --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install \
+python installers/kit-forge-1.5.7/kit_doctor.py install \
   --kit frameworks/operator-kit-1.8.7 --host codex --target ../your-repo --apply
 ```
 
-The installer is part of this repository, at `installers/kit-forge-1.5.6/kit_doctor.py`, next
+The installer is part of this repository, at `installers/kit-forge-1.5.7/kit_doctor.py`, next
 to the module directories it installs from. A pip install carries neither, and `hpp init` says
 so in its wire block when it cannot find the installer beside the manifest.
 `hpp install --bundle reliable-coding --host codex --target ../your-repo` is a different
@@ -431,7 +433,7 @@ Use `hpp skills catalog`, `hpp skills recommend` and `hpp skills graph` to inspe
 | `continuity-kit` | 1.6.0 | handoff written before a stop or compaction, re-derivation commands instead of remembered state, guards against replaying finished steps |
 | `health-kit` | 1.4.7 | config-driven service probes that write a cache a statusline reads without touching the network; service health kept apart from data health |
 | `gotcha-memory` | 1.1.8 | records failed commands by error family, detects recurrence, injects the lesson before the next run; warn-only, secrets redacted by shape |
-| `kit-forge` | 1.5.6 | assembles modules from source, lints for IP and PII, installs in six stages, writes and verifies `CHECKSUMS.txt`, checks the marketplace |
+| `kit-forge` | 1.5.7 | assembles modules from source, lints for IP and PII, installs in six stages, writes and verifies `CHECKSUMS.txt`, checks the marketplace |
 | `claude-dev-kit` | 1.3.11 | authoring of skills, hooks and plugins for Claude Code, reversible settings wiring, secret scan on write |
 | `dev-squad-kit` | 1.3.0 | twelve development roles as commands and subagents with explicit tools, plus parallel read-and-consolidate skills |
 | `agent-framework-wizard` | 1.2.7 | six-step scaffold for a new agent or skill project, answerable from a file for non-interactive runs |
@@ -464,9 +466,9 @@ attestation. `pass^k = 1.00` is required for the gate to pass. The suite file an
 in the JSON report (`hpp benchmark -k 3 --json`). See [PROOF.md](docs/PROOF.md) for the claim
 matrix and [BENCHMARK.md](docs/BENCHMARK.md) for the scenarios.
 
-In this repository, `python installers/kit-forge-1.5.6/kit_doctor.py verify <module-dir>`
+In this repository, `python installers/kit-forge-1.5.7/kit_doctor.py verify <module-dir>`
 compares every file of a module against its `CHECKSUMS.txt`, and
-`python installers/kit-forge-1.5.6/kit_doctor.py marketplace .` checks the whole tree.
+`python installers/kit-forge-1.5.7/kit_doctor.py marketplace .` checks the whole tree.
 
 Something confusing, slower than it should be, or a piece you stopped using?
 `python -m hpp doctor --report` prints the link to the feedback form with the title filled in, and

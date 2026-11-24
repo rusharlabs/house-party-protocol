@@ -203,7 +203,7 @@ One row per module, rendered from `hosts` and `components` in the manifest by `h
 | module | Claude Code | Codex CLI |
 |---|---|---|
 | `operator-kit` 1.8.7 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
-| `kit-forge` 1.5.6 | `explicit-command` · plugin | `explicit-command` · verified copy |
+| `kit-forge` 1.5.7 | `explicit-command` · plugin | `explicit-command` · verified copy |
 | `lane-kit` 1.11.0 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
 | `continuity-kit` 1.6.0 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
 | `health-kit` 1.4.7 | `explicit-command` · plugin | `explicit-command` · plugin (skills only) + verified copy |

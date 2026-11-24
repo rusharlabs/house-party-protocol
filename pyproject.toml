@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "house-party-protocol"
-version = "2.15.0"
+version = "2.15.1"
 description = "Local-first Python harness for multi-agent coding with Claude Code and Codex CLI: parallel lanes, cross-model maker-checker code review, human approvals bound to artifacts, and a task counts as done only when recorded evidence proves it."
 readme = "README.md"
 license = "MIT"
@@ -37,7 +37,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://rusharlabs.com"
+Homepage = "https://rusharlabs.github.io/house-party-protocol/"
 Documentation = "https://rusharlabs.github.io/house-party-protocol/"
 Repository = "https://github.com/rusharlabs/house-party-protocol"
 Changelog = "https://github.com/rusharlabs/house-party-protocol/blob/main/CHANGELOG.md"

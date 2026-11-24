@@ -584,7 +584,10 @@ def render_index(model: dict) -> str:
     w('    <meta charset="utf-8">')
     w('    <meta name="viewport" content="width=device-width, initial-scale=1">')
     w(f"    <title>{esc(display)} — documentation</title>")
-    w(f'    <meta name="description" content="{esc(_INDEX_T["en"][lead])}">')
+    # Why: a search result and a shared link describe the product, not the page. The sentence is
+    # the marketplace `description` (the one the `/plugin` UI shows); the lead stays as fallback.
+    about = (model.get("summary") or {}).get("en") or _INDEX_T["en"][lead]
+    w(f'    <meta name="description" content="{esc(about)}">')
     # Why: without a card, a link to the site shared on a social network shows no
     # title and no image. The absolute address comes from the manifest: a crawler does not
     # resolve relative paths, and a literal here would outlive the address it names.
@@ -592,7 +595,7 @@ def render_index(model: dict) -> str:
     if site:
         cartao = f'{site.rstrip("/")}/assets/social-preview-1280x640.png'
         w(f'    <meta property="og:title" content="{esc(display)}">')
-        w(f'    <meta property="og:description" content="{esc(_INDEX_T["en"][lead])}">')
+        w(f'    <meta property="og:description" content="{esc(about)}">')
         w(f'    <meta property="og:image" content="{esc(cartao)}">')
         w(f'    <meta property="og:url" content="{esc(site)}">')
         w('    <meta property="og:type" content="website">')

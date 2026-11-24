@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 import subprocess
 
 import pytest
@@ -21,6 +22,10 @@ def project(tmp_path):
     git(tmp_path, "init", "-q")
     git(tmp_path, "config", "user.name", "Example")
     git(tmp_path, "config", "user.email", "example@example.invalid")
+    # Why: the no-writes test snapshots the whole tree, `.git` included; a background
+    # maintenance started by the commit below would write there on its own clock.
+    git(tmp_path, "config", "maintenance.auto", "false")
+    git(tmp_path, "config", "gc.auto", "0")
     (tmp_path / "app.py").write_text("def total():\n    return 1\n", encoding="utf-8")
     (tmp_path / ".gitignore").write_text(".hpp/\n", encoding="utf-8")
     git(tmp_path, "add", "app.py", ".gitignore")
@@ -42,6 +47,44 @@ def test_cli_inventory_and_graph_default_no_writes(project, capsys):
     assert graph["instrument"]["status"] == "measured"
     assert set(project.rglob("*")) == before
     assert not (project / ".hpp").exists()
+
+
+def _background_jobs_of_a_commit(root, tmp_path):
+    """The git commands a `git commit` in `root` starts as children, read from its trace2 log.
+
+    Why (2026-11-22): on macOS with Python 3.13 the CI saw `.git/objects/maintenance.lock` appear
+    between the two snapshots of the no-writes test. Since 2.29, `git commit` starts
+    `git maintenance run --auto --detach` (older versions start `git gc --auto`), which outlives
+    the commit and takes that lock. Waiting for it is a race; the trace shows the start itself.
+    """
+    (root / "later.py").write_text("x = 1\n", encoding="utf-8")
+    git(root, "add", "later.py")
+    message = tmp_path / "later-commit.txt"
+    message.write_text("Later commit\n", encoding="utf-8")
+    trace = tmp_path / "trace2.json"
+    env = {**os.environ, "GIT_TRACE2_EVENT": str(trace)}
+    subprocess.run(["git", "-C", str(root), "commit", "-q", "-F", str(message)],
+                   check=True, capture_output=True, env=env)
+    starts = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()
+              if '"child_start"' in line]
+    return [event["argv"][1:3] for event in starts if event.get("event") == "child_start"]
+
+
+def test_fixture_commits_start_no_background_git_job(project, tmp_path_factory):
+    jobs = _background_jobs_of_a_commit(project, tmp_path_factory.mktemp("trace"))
+    assert not [job for job in jobs if job and job[0] in ("maintenance", "gc")], jobs
+
+
+def test_CONTROLE_the_trace_sees_the_background_job_when_maintenance_is_on(tmp_path):
+    # Why: an instrument that never sees the job would pass the test above on any fixture.
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    git(repo, "config", "user.name", "Example")
+    git(repo, "config", "user.email", "example@example.invalid")
+    git(repo, "config", "maintenance.auto", "true")
+    jobs = _background_jobs_of_a_commit(repo, tmp_path)
+    assert [job for job in jobs if job and job[0] in ("maintenance", "gc")], jobs
 
 
 def test_explicit_cache_advances_journey_then_dirty_marks_stale(project, capsys):

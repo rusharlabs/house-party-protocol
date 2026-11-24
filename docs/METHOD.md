@@ -195,8 +195,8 @@ person to paste, and the doctor is run afterwards to confirm the result.
 ```bash
 python -m hpp init --target ../your-repo
 python -m hpp init --target ../your-repo --apply
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit <module-dir> --host codex --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit <module-dir> --host codex --target ../your-repo --apply
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit <module-dir> --host codex --target ../your-repo
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit <module-dir> --host codex --target ../your-repo --apply
 python -m hpp doctor
 ```
 

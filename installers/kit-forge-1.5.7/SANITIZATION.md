@@ -2,7 +2,7 @@
 
 # SANITIZATION.md
 
-Kit: kit-forge 1.5.6
+Kit: kit-forge 1.5.7
 
 ## Sanitization applied
 - 17 file exclusion pattern(s) (see the build's internal manifest — not distributed)

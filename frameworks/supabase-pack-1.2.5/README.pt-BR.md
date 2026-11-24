@@ -57,15 +57,15 @@ sendo a outra forma de instalá-lo.
 
 Na distribuição emitida este módulo vive em
 `frameworks/supabase-pack-1.2.5/` (o diretório carrega a versão — declare-a
-uma vez, em `KIT`). O instalador é `installers/kit-forge-1.5.6/kit_doctor.py`; rode-o da
+uma vez, em `KIT`). O instalador é `installers/kit-forge-1.5.7/kit_doctor.py`; rode-o da
 raiz da distribuição. Ele planeja primeiro e só escreve numa segunda invocação explícita
 com `--apply`:
 
 ```bash
 KIT=frameworks/supabase-pack-1.2.5
 cp -r "$KIT" ../your-repo/supabase-pack       # the copy itself (kit_doctor does not copy on claude-code)
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
 # Codex CLI: --host codex — the installer copies the module into .agents/hpp/supabase-pack
 #            and each skill into .agents/skills/hpp-supabase-pack-<skill>; no cp -r needed
 ```

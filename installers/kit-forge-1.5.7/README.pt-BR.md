@@ -50,15 +50,15 @@ caminhos de origem que você listar) que você arma manualmente, se quiser.
 
 ## Instalar por cópia
 
-Na distribuição emitida este módulo vive em `installers/kit-forge-1.5.6/` (o diretório
+Na distribuição emitida este módulo vive em `installers/kit-forge-1.5.7/` (o diretório
 carrega a versão — declare-a uma vez, em `KIT`). Ele se instala com o próprio
 `kit_doctor.py`, rodado da raiz da distribuição; planeja primeiro, só escreve com `--apply`:
 
 ```bash
-KIT=installers/kit-forge-1.5.6
+KIT=installers/kit-forge-1.5.7
 cp -r "$KIT" ../your-repo/kit-forge             # the copy itself (kit_doctor does not copy on claude-code)
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
 # Codex CLI: --host codex — the installer copies the module into .agents/hpp/kit-forge; no cp -r needed
 ```
 

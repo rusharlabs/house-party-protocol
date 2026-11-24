@@ -75,14 +75,14 @@ copy below (`--host codex`).
 
 In the emitted distribution this module lives in `frameworks/health-kit-1.4.7/`
 (the directory carries the version — state it once, in `KIT`). The installer is
-`installers/kit-forge-1.5.6/kit_doctor.py`; run it from the distribution root. It plans
+`installers/kit-forge-1.5.7/kit_doctor.py`; run it from the distribution root. It plans
 first and writes only on a second, explicit `--apply`:
 
 ```bash
 KIT=frameworks/health-kit-1.4.7
 cp -r "$KIT" ../your-repo/health-kit          # the copy itself (kit_doctor does not copy on claude-code)
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
+python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply
 # Codex CLI: --host codex — the installer copies the module into .agents/hpp/health-kit
 #            and each skill into .agents/skills/hpp-health-kit-<skill>; no cp -r needed
 ```

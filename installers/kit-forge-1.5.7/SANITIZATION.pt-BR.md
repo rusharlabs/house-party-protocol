@@ -2,7 +2,7 @@
 
 # SANITIZATION.pt-BR.md
 
-Kit: kit-forge 1.5.6
+Kit: kit-forge 1.5.7
 
 ## Sanitização aplicada
 - 17 padrão(ões) de exclusão de arquivo (ver manifesto interno da build — não distribuído)

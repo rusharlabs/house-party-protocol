@@ -80,7 +80,7 @@ um fork que mantém o nome — não é este projeto e não recebe suporte de seg
   workflow de release deste repositório)
 - Web: `https://rusharlabs.com` (o canal de contato para o que não cabe numa issue pública)
 
-Todo diretório de módulo traz `CHECKSUMS.txt`, e toda GitHub Release traz `SHA256SUMS`; um
+Todo diretório de módulo traz `CHECKSUMS.txt`, e toda GitHub Release desde a v2.5.0 traz `SHA256SUMS`; um
 arquivo cujo hash não está neles não veio daqui.
 
 A partir da 2.6.4, o wheel e o sdist de toda release trazem também proveniência de build: uma

@@ -668,7 +668,12 @@ def _orca(repos: list[dict], worktrees: list[dict]):
     return run
 
 
-def test_the_orca_worktrees_that_use_lane_kit_are_grouped_under_their_repo(dashboard: ModuleType, tmp_path: Path) -> None:
+def test_the_orca_worktrees_that_use_lane_kit_are_grouped_under_their_repo(
+        dashboard: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Why (2026-11-23): a terminal opened by Orca exports ORCA_CLI_COMMAND with the CLI's full path,
+    # and `orca_cli` asks `which` for that path; the fake `which` below knows only the bare names,
+    # so inside Orca the list came back empty while the CI, without the variable, passed.
+    monkeypatch.delenv("ORCA_CLI_COMMAND", raising=False)
     shop, shop_wt, blog, gone, archived = (tmp_path / name for name in ("shop", "shop-feature", "blog", "gone", "old"))
     for project in (shop, shop_wt, archived):
         (project / ".claude" / "lanes").mkdir(parents=True)

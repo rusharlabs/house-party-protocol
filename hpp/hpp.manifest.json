@@ -1,6 +1,6 @@
 {
   "protocol_version": "2.1",
-  "product_version": "2.15.0",
+  "product_version": "2.15.1",
   "name": "house-party-protocol",
   "hosts": [
     "claude-code",
@@ -53,7 +53,7 @@
     "rule": "Risk and context define a floor; fallback may only move upward."
   },
   "installer": {
-    "path": "installers/kit-forge-1.5.6/kit_doctor.py"
+    "path": "installers/kit-forge-1.5.7/kit_doctor.py"
   },
   "loop": {
     "initial": "planned",
@@ -121,8 +121,8 @@
     },
     {
       "id": "kit-forge",
-      "version": "1.5.6",
-      "path": "installers/kit-forge-1.5.6",
+      "version": "1.5.7",
+      "path": "installers/kit-forge-1.5.7",
       "requires": [],
       "integrates_with": [
         "claude-dev-kit"

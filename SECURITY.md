@@ -81,7 +81,7 @@ keeps the name — is not this project and receives no security support.
   this repository's release workflow)
 - Web: `https://rusharlabs.com` (the contact channel for anything not suited to a public issue)
 
-Every module directory ships `CHECKSUMS.txt`, and every GitHub Release ships `SHA256SUMS`; a
+Every module directory ships `CHECKSUMS.txt`, and every GitHub Release since v2.5.0 ships `SHA256SUMS`; a
 file whose hash is not in them did not come from here.
 
 From 2.6.4 on, the wheel and the sdist of every release also carry build provenance: a
