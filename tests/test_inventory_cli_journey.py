@@ -66,7 +66,7 @@ def _background_jobs_of_a_commit(root, tmp_path):
     subprocess.run(["git", "-C", str(root), "commit", "-q", "-F", str(message)],
                    check=True, capture_output=True, env=env)
     if not trace.exists():
-        # Why (review P1-01): trace2 exists since git 2.22; without it there is nothing to read.
+        # Why: trace2 exists since git 2.22; without it there is nothing to read.
         pytest.skip("this git writes no trace2 log (before 2.22)")
     starts = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()
               if '"child_start"' in line]
@@ -79,7 +79,7 @@ def _locking_jobs(jobs):
 
 
 def test_an_old_git_gc_child_that_exits_at_once_is_not_a_locking_job():
-    # Why (review P1-01): before 2.29 `git commit` starts `git gc --auto` on every commit, and
+    # Why: before 2.29 `git commit` starts `git gc --auto` on every commit, and
     # with `gc.auto 0` that child exits at once without a lock; counting it failed the test on
     # an old git for the wrong reason. `git maintenance run` is the job that takes the lock.
     assert _locking_jobs([["gc", "--auto"]]) == []

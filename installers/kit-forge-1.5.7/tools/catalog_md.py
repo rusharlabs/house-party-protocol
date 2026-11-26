@@ -799,8 +799,11 @@ def _self_test() -> int:
         index = render_all(root)[INDEX_HTML]
         assert "Documentation, module" not in index and "<h3>" not in index
         assert _INDEX_T["en"]["lead"] in index
+        # control: with no marketplace description, the meta description is the lead itself
+        # (the heading carries the lead anyway, so only the meta line proves the fallback)
+        assert f'<meta name="description" content="{html.escape(_INDEX_T["en"]["lead"])}">' in index
         # the landing page describes the product with the marketplace sentence, escaped, in the
-        # meta description and on the social card (review P1-02); without it the lead stays (above)
+        # meta description and on the social card
         market = json.loads((root / "marketplace.json").read_text(encoding="utf-8"))
         market.update({"description": 'one "quoted" <b> & sentence', "site": "https://example.invalid/s/"})
         (root / "marketplace.json").write_text(json.dumps(market), encoding="utf-8")
