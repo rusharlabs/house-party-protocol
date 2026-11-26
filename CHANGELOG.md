@@ -19,6 +19,7 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   the versions the CI tests instead of "3.10+", and the CodeQL, PyPI, build provenance and Best of
   Agent Harnesses badges join the line.
 - PyPI metadata: the Homepage link goes to the project site.
+- Module patch versions follow kit-forge 1.5.7 and its updated installer references.
 
 ### Fixed
 

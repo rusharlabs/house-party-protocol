@@ -19,6 +19,7 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   em vez de "3.10+", e entram na linha os selos de CodeQL, PyPI, proveniência de build e Best of Agent
   Harnesses.
 - Metadados do PyPI: o link Homepage vai para o site do projeto.
+- Os patches de módulo acompanham kit-forge 1.5.7 e suas referências de instalação atualizadas.
 
 ### Corrigido
 

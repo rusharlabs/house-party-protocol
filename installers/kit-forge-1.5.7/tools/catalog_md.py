@@ -799,6 +799,15 @@ def _self_test() -> int:
         index = render_all(root)[INDEX_HTML]
         assert "Documentation, module" not in index and "<h3>" not in index
         assert _INDEX_T["en"]["lead"] in index
+        # the landing page describes the product with the marketplace sentence, escaped, in the
+        # meta description and on the social card (review P1-02); without it the lead stays (above)
+        market = json.loads((root / "marketplace.json").read_text(encoding="utf-8"))
+        market.update({"description": 'one "quoted" <b> & sentence', "site": "https://example.invalid/s/"})
+        (root / "marketplace.json").write_text(json.dumps(market), encoding="utf-8")
+        index = render_all(root)[INDEX_HTML]
+        frase = 'content="one &quot;quoted&quot; &lt;b&gt; &amp; sentence"'
+        assert f'<meta name="description" {frase}>' in index, index
+        assert f'<meta property="og:description" {frase}>' in index, index
     print("self-test OK")
     return 0
 
