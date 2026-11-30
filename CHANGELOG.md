@@ -7,6 +7,36 @@ All relevant changes to the harness are recorded here. The format follows
 [SemVer](https://semver.org/). The product version describes the harness contract; each module
 keeps its own version in `plugin.json` and in `marketplace.json`.
 
+## [2.15.1] — 2026-11-30
+
+### Changed
+
+- The README opens with the one sentence that the repository description, the PyPI summary and
+  the marketplace listing in `/plugin` now share. The site's landing page uses it as its
+  description and on its social card; kit-forge 1.5.7 carries that generator change.
+- README badges: each one was checked against its source. The OpenSSF Scorecard badge is the
+  official one (the old badge showed a frozen 7.4 while the API gives 8.5), the Python badge lists
+  the versions the CI tests instead of "3.10+", and the CodeQL, PyPI, build provenance and Best of
+  Agent Harnesses badges join the line.
+- PyPI metadata: the Homepage link goes to the project site.
+- Module patch versions follow kit-forge 1.5.7 and its updated installer references.
+- The repository description says that hooks ship for Claude Code, and skills and plugins for
+  both hosts; `docs/GITHUB-DESCRIPTION.txt` matches the description on GitHub.
+- CI: the Scorecard workflow uses `ossf/scorecard-action` 2.6.0 and
+  `github/codeql-action/upload-sarif` 4.39.4.
+
+### Fixed
+
+- README and SECURITY: `SHA256SUMS` ships with every release since v2.5.0, not with every release;
+  the 8 earlier releases do not carry it.
+- The no-writes test of the project journey no longer races git's background maintenance after
+  the fixture commit (seen once on macOS with Python 3.13).
+- The Lane Dashboard test that groups Orca worktrees under their repository no longer depends on
+  the `ORCA_CLI_COMMAND` of the terminal that runs the suite; inside an Orca terminal it failed.
+- Install journey: the note under the dated capture no longer names module versions that went
+  stale with each release; it gives the folder pattern (`operator-kit-<version>`,
+  `installers/kit-forge-<version>/kit_doctor.py`).
+
 ## [2.15.0] — 2026-11-22
 
 ### Added
@@ -2170,6 +2200,7 @@ publishing.
 [2.6.5]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.5
 [2.6.6]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.6
 [2.6.7]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.7
+[2.15.1]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.1
 [2.15.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.0
 [2.14.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.14.0
 [2.13.2]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.13.2

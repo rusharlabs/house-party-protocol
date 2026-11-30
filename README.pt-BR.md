@@ -7,12 +7,16 @@
 
 <p align="center">
   <a href="https://github.com/rusharlabs/house-party-protocol/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rusharlabs/house-party-protocol/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rusharlabs/house-party-protocol/actions/workflows/github-code-scanning/codeql"><img alt="CodeQL" src="https://github.com/rusharlabs/house-party-protocol/actions/workflows/github-code-scanning/codeql/badge.svg"></a>
   <a href="https://github.com/rusharlabs/house-party-protocol/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/rusharlabs/house-party-protocol?color=FF6A00"></a>
-  <a href="https://api.scorecard.dev/projects/github.com/rusharlabs/house-party-protocol?view=readme-badge"><img alt="OpenSSF Scorecard" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2Frusharlabs%2Fhouse-party-protocol%3Fview%3Dreadme-badge&amp;query=%24.score&amp;label=openssf%20scorecard&amp;suffix=%2F10"></a>
-  <a href="https://www.bestpractices.dev/projects/14830"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/14830/badge"></a>
+  <a href="https://pypi.org/project/house-party-protocol/"><img alt="PyPI" src="https://img.shields.io/pypi/v/house-party-protocol"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-0F1113"></a>
-  <a href="#quickstart"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-FF6A00"></a>
+  <a href="#quickstart"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/house-party-protocol"></a>
   <img alt="Claude Code and Codex CLI" src="https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20CLI-F4F1EB">
+  <a href="https://github.com/rusharlabs/house-party-protocol/attestations"><img alt="Build provenance" src="https://img.shields.io/badge/build%20provenance-gh%20attestation%20verify-0F1113"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/rusharlabs/house-party-protocol"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/rusharlabs/house-party-protocol/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/14830"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/14830/badge"></a>
+  <a href="https://github.com/RyanAlberts/best-of-Agent-Harnesses"><img alt="Best of Agent Harnesses" src="https://img.shields.io/badge/%F0%9F%8F%86_Best_of-Agent_Harnesses-5ac4bf"></a>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> &nbsp;·&nbsp; Português (Brasil)</sub></p>
@@ -20,10 +24,7 @@
 
 # House Party Protocol
 
-**Times de agentes sob evidência: só conta como pronto o que provam.**
-Evidência, não confiança, para Claude Code e Codex CLI. Waves e lanes dividem o trabalho, um veredito
-da lane ou da família de modelo de quem construiu é recusado, e nada chega a `verified` sem evidência
-registrada.
+**Harness local-first em Python para programação multiagente com Claude Code e Codex CLI: lanes paralelas, revisão de código maker-checker entre famílias de modelo, aprovações humanas vinculadas aos artefatos, e uma tarefa só conta como pronta quando evidência registrada prova isso.**
 
 House Party Protocol (HPP) é um harness local-first para agentes de código. Ele fica em volta do
 trabalho que um agente faz no Claude Code ou no Codex CLI e transforma quatro perguntas em
@@ -59,7 +60,7 @@ ativa integrações do host. Para a instalação guiada em lote, veja [Instalaç
   padrão, e um teste reprova o build se isso mudar (`tests/test_stdlib_only.py`).
 - **Toda captura de terminal desta página é renderizada da saída real.** O comando que a produziu
   fica gravado dentro do arquivo da imagem; nada é desenhado à mão.
-- **Releases que você confere.** `SHA256SUMS` em toda release, proveniência de build conferida com
+- **Releases que você confere.** `SHA256SUMS` em toda release desde a v2.5.0, proveniência de build conferida com
   `gh attestation verify` e o selo OpenSSF Best Practices acima.
 - **Limites por escrito.** O que o harness não faz é uma seção desta página:
   [Limites honestos](#limites-honestos).
@@ -83,7 +84,7 @@ como portões.
 
 O Lane Dashboard é o lane board, a máquina de estados por onde passa todo item (mostrada em
 [Cross-model by construction](#cross-model-by-construction)), como página:
-`multi-session/lane-kit-1.11.0/scripts/lane_dashboard.py`
+`multi-session/lane-kit-1.11.1/scripts/lane_dashboard.py`
 o serve em `127.0.0.1` e o redesenha sozinho quando o board muda. Toda ação na página é um comando de
 terminal que faz a mesma coisa, e o diálogo dela nomeia esse comando antes de qualquer coisa rodar.
 
@@ -99,7 +100,7 @@ terminal que faz a mesma coisa, e o diálogo dela nomeia esse comando antes de q
 | planeja trabalho para vários agentes | uma spec compila num WorkGraph; unidades sem aresta entre si dividem a mesma wave, e um ciclo é erro com o caminho nomeado | `hpp work plan` · `hpp work waves` |
 | roda sessões lado a lado | cada sessão reivindica uma lane: caminhos, exclusividade, heartbeat; só duas lanes exclusivas vivas nos mesmos caminhos colidem, e uma lane morta nunca colide | `hpp map lane --now` |
 | troca mensagens entre agentes | uma mensagem é um arquivo roteado por uma linha `## To: <lane>`; o heartbeat a anuncia no meio da sessão, e um veredito se entrega sozinho à lane a que se refere | lane-kit `evals/mailbox-e2e.sh` |
-| escala papéis de desenvolvimento | doze papéis como comandos e subagents, cada um com o conjunto de ferramentas declarado | `hpp graph --view capability --format json` (`agent-roles`) · `ls frameworks/dev-squad-kit-1.3.0/agents` (12) |
+| escala papéis de desenvolvimento | doze papéis como comandos e subagents, cada um com o conjunto de ferramentas declarado | `hpp graph --view capability --format json` (`agent-roles`) · `ls frameworks/dev-squad-kit-1.3.1/agents` (12) |
 | **revisar com independência** | | |
 | revisa o trabalho de outro agente | um veredito da lane ou da família de modelo de quem construiu é recusado; as lentes de revisão saem sem `Write` e sem `Edit`; um painel de roteamento julgado pela família de modelo do autor é recusado | `lane_board.py --self-test` · `hpp attest create --maker a --checker a` → exit 2 · `hpp route --deliberation <sessão> --maker-family <família>` |
 | roda revisores especialistas | quatro lentes read-only respondem num formato só (`hpp.findings/v1`); o núcleo deriva o veredito e recusa chave que o contrato não define | `hpp findings check` |
@@ -209,7 +210,7 @@ veredito só de outra lane **e** de outra família de modelo,
 <p align="center">
   <img alt="python lane_board.py render: quatro itens de exemplo num board — EXAMPLE-1 MERGED, EXAMPLE-2 VERIFIED esperando o gate humano, EXAMPLE-3 DEFERRED por falta de checker, EXAMPLE-4 de volta a BUILDING depois de NEEDS-FIX — e então os vereditos cuja lane ainda não foi avisada" src="assets/terminal/lane-board.svg" width="940">
 </p>
-<p align="center"><sub>O board que aquelas linhas produzem, como o <code>multi-session/lane-kit-1.11.0/scripts/lane_board.py</code> o imprime: quatro itens de exemplo conduzidos pela máquina, cada evento nomeando a lane que o escreveu, a evidência colada no checkpoint e — no caso de veredito — a lane e o modelo que o deram. Duas tentativas foram recusadas no caminho, as duas com <code>exit 1</code>: um veredito vindo da própria lane que construiu (<em>maker≠checker violated: reviewer (exec-b) is the SAME lane as the builder</em>) e o merge de um item 🔴 sem <code>--human-approved</code>. O último bloco mostra vereditos já decididos cuja lane ainda não foi avisada: esta fixture tem a entrega ao mailbox desativada (<code>mailbox.notify_on_verdict: false</code>) para expor efeitos pendentes. Texto renderizado da saída real do comando pelo <code>scripts/render_terminal_svg.py</code>, como as capturas de terminal acima.</sub></p>
+<p align="center"><sub>O board que aquelas linhas produzem, como o <code>multi-session/lane-kit-1.11.1/scripts/lane_board.py</code> o imprime: quatro itens de exemplo conduzidos pela máquina, cada evento nomeando a lane que o escreveu, a evidência colada no checkpoint e — no caso de veredito — a lane e o modelo que o deram. Duas tentativas foram recusadas no caminho, as duas com <code>exit 1</code>: um veredito vindo da própria lane que construiu (<em>maker≠checker violated: reviewer (exec-b) is the SAME lane as the builder</em>) e o merge de um item 🔴 sem <code>--human-approved</code>. O último bloco mostra vereditos já decididos cuja lane ainda não foi avisada: esta fixture tem a entrega ao mailbox desativada (<code>mailbox.notify_on_verdict: false</code>) para expor efeitos pendentes. Texto renderizado da saída real do comando pelo <code>scripts/render_terminal_svg.py</code>, como as capturas de terminal acima.</sub></p>
 
 ## Quickstart
 
@@ -217,7 +218,7 @@ veredito só de outra lane **e** de outra família de modelo,
 > **Só fontes oficiais.** Este projeto é publicado em
 > `github.com/rusharlabs/house-party-protocol` e pelo canal de plugin do Claude Code
 > `rusharlabs/house-party-protocol` — em nenhum outro lugar. Uma cópia em outra conta, ou num
-> índice de pacotes que este README não nomeia, não é este projeto. Toda release traz `SHA256SUMS`
+> índice de pacotes que este README não nomeia, não é este projeto. Toda release desde a v2.5.0 traz `SHA256SUMS`
 > e todo módulo traz `CHECKSUMS.txt`; veja [SECURITY.pt-BR.md](SECURITY.pt-BR.md).
 
 Requisitos: Python 3.10 ou mais novo (`pyproject.toml`), `git` no `PATH` para attestation,
@@ -260,7 +261,7 @@ recuperação estão em [docs/SETUP.pt-BR.md](docs/SETUP.pt-BR.md).
 ### Quickstart atual somente da CLI
 
 ```bash
-pip install git+https://github.com/rusharlabs/house-party-protocol@v2.15.0
+pip install git+https://github.com/rusharlabs/house-party-protocol@v2.15.1
 hpp doctor
 hpp init --target ../your-repo
 ```
@@ -370,13 +371,13 @@ instalador detecta, liga e verifica. Nos dois casos ele planeja primeiro e aplic
 invocação explícita:
 
 ```bash
-python installers/kit-forge-1.5.6/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.7 --host codex --target ../your-repo
-python installers/kit-forge-1.5.6/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.7 --host codex --target ../your-repo --apply
+python installers/kit-forge-1.5.7/kit_doctor.py install \
+  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo
+python installers/kit-forge-1.5.7/kit_doctor.py install \
+  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo --apply
 ```
 
-O instalador faz parte deste repositório, em `installers/kit-forge-1.5.6/kit_doctor.py`, ao
+O instalador faz parte deste repositório, em `installers/kit-forge-1.5.7/kit_doctor.py`, ao
 lado dos diretórios de módulo a partir dos quais ele instala. Uma instalação por pip não carrega
 nem um nem outro, e o `hpp init` avisa isso no bloco de wiring quando não encontra o instalador
 ao lado do manifesto.
@@ -431,16 +432,16 @@ Use `hpp skills catalog`, `hpp skills recommend` e `hpp skills graph` para inspe
 
 | módulo | versão | uma linha |
 |---|---|---|
-| `operator-kit` | 1.8.7 | done gate com exit code real, política de comando em `audit` ou `enforce`, loops governados com charter e condições de parada, runner standalone de `pass@k` / `pass^k`, preflight, dois agentes checkers entregues sem `Write` nem `Edit` |
-| `lane-kit` | 1.11.0 | um quadro de lanes para sessões concorrentes: claim, território, liveness, maker ≠ checker, e um roteador que escolhe checker de outro provedor |
-| `continuity-kit` | 1.6.0 | handoff escrito antes de parada ou compactação, comandos de re-derivação em vez de estado lembrado, guardas contra replay de passo concluído |
-| `health-kit` | 1.4.7 | sondas de serviço config-driven que gravam um cache que a statusline lê sem tocar a rede; saúde de serviço separada de saúde de dado |
-| `gotcha-memory` | 1.1.8 | registra comandos que falharam por família de erro, detecta recorrência, injeta a lição antes da próxima execução; warn-only, segredo redigido por forma |
-| `kit-forge` | 1.5.6 | monta módulos a partir das fontes, faz lint de IP e PII, instala em seis estágios, escreve e verifica `CHECKSUMS.txt`, confere o marketplace |
-| `claude-dev-kit` | 1.3.11 | autoria de skills, hooks e plugins para Claude Code, wiring reversível de settings, secret scan na escrita |
-| `dev-squad-kit` | 1.3.0 | doze papéis de desenvolvimento como comandos e subagents com tools explícitos, mais skills de leitura e consolidação paralelas |
-| `agent-framework-wizard` | 1.2.7 | scaffold em seis passos para um projeto novo de agente ou skill, respondível por arquivo em execução não interativa |
-| `supabase-pack` | 1.2.5 | auditoria de RLS por `pg_policies` e advisors em vez de flag de tabela; scaffold de Edge Function |
+| `operator-kit` | 1.8.8 | done gate com exit code real, política de comando em `audit` ou `enforce`, loops governados com charter e condições de parada, runner standalone de `pass@k` / `pass^k`, preflight, dois agentes checkers entregues sem `Write` nem `Edit` |
+| `lane-kit` | 1.11.1 | um quadro de lanes para sessões concorrentes: claim, território, liveness, maker ≠ checker, e um roteador que escolhe checker de outro provedor |
+| `continuity-kit` | 1.6.1 | handoff escrito antes de parada ou compactação, comandos de re-derivação em vez de estado lembrado, guardas contra replay de passo concluído |
+| `health-kit` | 1.4.8 | sondas de serviço config-driven que gravam um cache que a statusline lê sem tocar a rede; saúde de serviço separada de saúde de dado |
+| `gotcha-memory` | 1.1.9 | registra comandos que falharam por família de erro, detecta recorrência, injeta a lição antes da próxima execução; warn-only, segredo redigido por forma |
+| `kit-forge` | 1.5.7 | monta módulos a partir das fontes, faz lint de IP e PII, instala em seis estágios, escreve e verifica `CHECKSUMS.txt`, confere o marketplace |
+| `claude-dev-kit` | 1.3.12 | autoria de skills, hooks e plugins para Claude Code, wiring reversível de settings, secret scan na escrita |
+| `dev-squad-kit` | 1.3.1 | doze papéis de desenvolvimento como comandos e subagents com tools explícitos, mais skills de leitura e consolidação paralelas |
+| `agent-framework-wizard` | 1.2.8 | scaffold em seis passos para um projeto novo de agente ou skill, respondível por arquivo em execução não interativa |
+| `supabase-pack` | 1.2.6 | auditoria de RLS por `pg_policies` e advisors em vez de flag de tabela; scaffold de Edge Function |
 
 O bundle `reliable-coding` são os seis primeiros. Cada módulo instala sozinho; `integrates_with`
 no manifesto é composição opcional, `requires` é dependência dura, e hoje nenhum módulo requer
@@ -469,9 +470,9 @@ grafo e attestation de evidência. `pass^k = 1.00` é exigido para o gate passar
 e o hash dele estão no relatório JSON (`hpp benchmark -k 3 --json`). Veja [PROOF.pt-BR.md](docs/PROOF.pt-BR.md)
 para a matriz de claims e [BENCHMARK.pt-BR.md](docs/BENCHMARK.pt-BR.md) para os cenários.
 
-Neste repositório, `python installers/kit-forge-1.5.6/kit_doctor.py verify <dir-do-módulo>`
+Neste repositório, `python installers/kit-forge-1.5.7/kit_doctor.py verify <dir-do-módulo>`
 compara cada arquivo de um módulo com o seu `CHECKSUMS.txt`, e
-`python installers/kit-forge-1.5.6/kit_doctor.py marketplace .` confere a árvore inteira.
+`python installers/kit-forge-1.5.7/kit_doctor.py marketplace .` confere a árvore inteira.
 
 Algo confuso, mais lento do que devia, ou uma peça que você deixou de usar?
 `python -m hpp doctor --report` imprime o link do formulário de feedback com o título preenchido e,

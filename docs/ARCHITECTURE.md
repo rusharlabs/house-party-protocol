@@ -202,16 +202,16 @@ One row per module, rendered from `hosts` and `components` in the manifest by `h
 
 | module | Claude Code | Codex CLI |
 |---|---|---|
-| `operator-kit` 1.8.7 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
-| `kit-forge` 1.5.6 | `explicit-command` · plugin | `explicit-command` · verified copy |
-| `lane-kit` 1.11.0 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
-| `continuity-kit` 1.6.0 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
-| `health-kit` 1.4.7 | `explicit-command` · plugin | `explicit-command` · plugin (skills only) + verified copy |
-| `claude-dev-kit` 1.3.11 | `native` · plugin | `unsupported` · — |
-| `supabase-pack` 1.2.5 | `explicit-command` · plugin | `explicit-command` · plugin (skills only) + verified copy |
-| `agent-framework-wizard` 1.2.7 | `explicit-command` · plugin | `explicit-command` · verified copy |
-| `dev-squad-kit` 1.3.0 | `native` · plugin | `explicit-command` · plugin (skills only) + verified copy |
-| `gotcha-memory` 1.1.8 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
+| `operator-kit` 1.8.8 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
+| `kit-forge` 1.5.7 | `explicit-command` · plugin | `explicit-command` · verified copy |
+| `lane-kit` 1.11.1 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
+| `continuity-kit` 1.6.1 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
+| `health-kit` 1.4.8 | `explicit-command` · plugin | `explicit-command` · plugin (skills only) + verified copy |
+| `claude-dev-kit` 1.3.12 | `native` · plugin | `unsupported` · — |
+| `supabase-pack` 1.2.6 | `explicit-command` · plugin | `explicit-command` · plugin (skills only) + verified copy |
+| `agent-framework-wizard` 1.2.8 | `explicit-command` · plugin | `explicit-command` · verified copy |
+| `dev-squad-kit` 1.3.1 | `native` · plugin | `explicit-command` · plugin (skills only) + verified copy |
+| `gotcha-memory` 1.1.9 | `native` · plugin + hooks after the wiring is pasted | `explicit-command` · plugin (skills only) + verified copy |
 
 On Claude Code every module is a plugin of the marketplace, and a module that declares hooks arms
 them once the wiring is pasted. On Codex CLI the plugin channel is the product's own marketplace,

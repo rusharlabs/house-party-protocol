@@ -4,7 +4,7 @@
 
 > **Versão:** 2.0.0 — jornada histórica medida, preservada como registro de instalação.
 > **Caminho 1** é o `hpp init`, o instalador do harness (`hpp/wizard.py`, seis estágios, plano e
-> depois `--apply`). **Caminho 2** é o instalador de módulos, `installers/kit-forge-1.5.6/kit_doctor.py`,
+> depois `--apply`). **Caminho 2** é o instalador de módulos, `installers/kit-forge-1.5.7/kit_doctor.py`,
 > cuja mecânica vive em `INSTALL-CONTRACT.md` e cujo README por módulo segue o
 > `INSTALL-GUIDE-TEMPLATE.md`; os dois viajam na raiz deste repositório. Este documento descreve
 > a EXPERIÊNCIA: como um AGENTE (Claude Code ou Codex CLI) guia um HUMANO pela instalação, numa
@@ -244,7 +244,7 @@ planeja primeiro e aplica só numa segunda invocação explícita.
 
 ### A jornada em 5 passos (igual nos 4 cenários)
 
-1. **Plano.** O agente roda `python installers/kit-forge-1.5.6/kit_doctor.py install --kit <dir-do-módulo> --host <host> --target <projeto> --human`
+1. **Plano.** O agente roda `python installers/kit-forge-1.5.7/kit_doctor.py install --kit <dir-do-módulo> --host <host> --target <projeto> --human`
    (`--human` escolhe o relatório legível). Modo plano é o default: nenhuma escrita acontece,
    exit 0.
 2. **Tradução.** O agente cola na conversa o bloco de confirmação (molde na seção "Bloco de
@@ -377,8 +377,8 @@ I ran the {kit} installer in plan mode -- nothing has been written yet. Summary:
 
 Módulo: `operator-kit-1.5.0`. Comando que o agente rodou (saída real abaixo). Esta captura é
 datada: ela é anterior ao caminho versionado do instalador. Na distribuição atual o módulo é o
-`operator-kit-1.8.2` e o instalador vive em `installers/kit-forge-1.5.2/kit_doctor.py`; os
-estágios, as flags (`--target`, `--host`, `--answers`, `--apply`, `--human`) e a forma da saída
+`operator-kit-<versão>` e o instalador vive em `installers/kit-forge-<versão>/kit_doctor.py`,
+com as versões da release que você instalou; os estágios, as flags (`--target`, `--host`, `--answers`, `--apply`, `--human`) e a forma da saída
 são os mesmos.
 
 ```
