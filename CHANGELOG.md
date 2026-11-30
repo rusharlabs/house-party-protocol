@@ -7,7 +7,7 @@ All relevant changes to the harness are recorded here. The format follows
 [SemVer](https://semver.org/). The product version describes the harness contract; each module
 keeps its own version in `plugin.json` and in `marketplace.json`.
 
-## [2.15.1] — 2026-11-23
+## [2.15.1] — 2026-11-30
 
 ### Changed
 
@@ -20,6 +20,10 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   Agent Harnesses badges join the line.
 - PyPI metadata: the Homepage link goes to the project site.
 - Module patch versions follow kit-forge 1.5.7 and its updated installer references.
+- The repository description says that hooks ship for Claude Code, and skills and plugins for
+  both hosts; `docs/GITHUB-DESCRIPTION.txt` matches the description on GitHub.
+- CI: the Scorecard workflow uses `ossf/scorecard-action` 2.6.0 and
+  `github/codeql-action/upload-sarif` 4.39.4.
 
 ### Fixed
 
@@ -29,6 +33,9 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   the fixture commit (seen once on macOS with Python 3.13).
 - The Lane Dashboard test that groups Orca worktrees under their repository no longer depends on
   the `ORCA_CLI_COMMAND` of the terminal that runs the suite; inside an Orca terminal it failed.
+- Install journey: the note under the dated capture no longer names module versions that went
+  stale with each release; it gives the folder pattern (`operator-kit-<version>`,
+  `installers/kit-forge-<version>/kit_doctor.py`).
 
 ## [2.15.0] — 2026-11-22
 
