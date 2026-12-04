@@ -1,7 +1,7 @@
 ---
 description: "Runs a House Session: a panel of read-only seats from two model families, counted, stopped and sealed"
 argument-hint: "<question and options> [--type plan|review|release-gate|incident|design]"
-allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/scripts/house_session.py:*)", "Bash(python -m hpp deliberate:*)", "Bash(python -m hpp findings check:*)", "Bash(git worktree:*)", "Read", "Write"]
+allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/scripts/house_session.py families:*)", "Bash(python -m hpp deliberate:*)", "Bash(python -m hpp findings check:*)", "Bash(git worktree:*)", "Read", "Write"]
 ---
 
 # /deliberate — a panel you can check afterwards
@@ -21,7 +21,8 @@ Otherwise follow the `house-session` skill of this module for: $ARGUMENTS
    the participants, and the judge in a lane no participant uses. Check it with
    `python -m hpp deliberate plan panel.json --context context.json --out panel.json`.
 2. One git worktree per seat. Round 1 is blind: run every seat through
-   `house_session.py seat ... --round 1 -- <the seat's CLI in read-only mode>`, in parallel.
+   `house_session.py seat ... --round 1 -- <the seat's CLI in read-only mode>`, in parallel. Each seat
+   run asks for your permission first: it executes the seat's own command.
 3. `python -m hpp deliberate stop`. On `continue`, run the next round with `--seen`.
 4. The judge answers in its own lane; over grounded dissent it also writes the rationale.
    Seal with `python -m hpp deliberate record` and check with `python -m hpp deliberate verify`.

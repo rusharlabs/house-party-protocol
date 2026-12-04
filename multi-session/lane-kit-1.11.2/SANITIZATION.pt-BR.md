@@ -2,7 +2,7 @@
 
 # SANITIZATION.pt-BR.md
 
-Kit: lane-kit 1.11.1
+Kit: lane-kit 1.11.2
 
 ## Sanitização aplicada
 - 9 padrão(ões) de exclusão de arquivo (ver manifesto interno da build — não distribuído)

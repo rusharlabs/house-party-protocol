@@ -7,6 +7,20 @@ Todas as mudanças relevantes do harness são registradas aqui. O formato segue
 [SemVer](https://semver.org/lang/pt-BR/). A versão do produto descreve o contrato do harness;
 cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.json`.
 
+## [2.15.2] — 2026-12-04
+
+### Segurança
+
+- Lane Kit 1.11.2: o `/deliberate` deixa de pré-aprovar toda chamada do `house_session.py`. O
+  `allowed-tools` cobre só a checagem do host (`house_session.py families`), então cada rodada de
+  assento, que executa o comando do próprio assento, pede a sua permissão antes. Antes, o comando de um
+  assento podia rodar sem pedido enquanto o `/deliberate` estava ativo.
+
+### Alterado
+
+- CI: o workflow do OpenSSF Scorecard envia os resultados com `github/codeql-action/upload-sarif`
+  4.39.5.
+
 ## [2.15.1] — 2026-11-30
 
 ### Alterado
@@ -2245,6 +2259,7 @@ publicar.
 [2.6.5]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.5
 [2.6.6]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.6
 [2.6.7]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.7
+[2.15.2]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.2
 [2.15.1]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.1
 [2.15.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.0
 [2.14.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.14.0

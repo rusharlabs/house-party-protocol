@@ -32,7 +32,7 @@
       "name": "lane-kit",
       "source": {
         "source": "local",
-        "path": "./multi-session/lane-kit-1.11.1"
+        "path": "./multi-session/lane-kit-1.11.2"
       },
       "policy": {
         "installation": "AVAILABLE",
