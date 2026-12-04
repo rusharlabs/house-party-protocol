@@ -22,9 +22,9 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   dois comandos de cancelamento só o `loop_gate.py cancel`. O `start` recusa enquanto houver um loop
   armado no projeto (cancele antes com `/cancel-loop-gate`), e o `start --help` mostra a ajuda e sai
   com erro, de modo que o comando para ali em vez de deixar um turno que poderia armar critérios
-  próprios. Nada rodando dentro do loop troca os critérios que o hook Stop executa. Antes, qualquer
-  chamada do `loop_gate.py` rodava sem pedido enquanto um desses comandos estava ativo, inclusive um
-  `start` que substituía os critérios.
+  próprios. Assim, um `start` posterior não substitui os critérios que o hook Stop executa. Antes,
+  qualquer chamada do `loop_gate.py` rodava sem pedido enquanto um desses comandos estava ativo,
+  inclusive um `start` que substituía os critérios.
 
 ### Alterado
 

@@ -21,7 +21,7 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   two cancel commands only `loop_gate.py cancel`. `start` refuses while a loop is armed in the project
   (cancel it first with `/cancel-loop-gate`), and `start --help` prints the help and exits with an
   error, so the command stops there instead of leaving a turn that could arm criteria of its own.
-  Nothing running inside the loop can swap the criteria that the Stop hook executes. Before, any
+  A later `start` therefore cannot replace the criteria that the Stop hook executes. Before, any
   `loop_gate.py` call ran without a prompt while one of these commands was active, including a
   `start` that replaced the criteria.
 

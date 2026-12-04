@@ -36,5 +36,5 @@ it re-executes the spec. `hpp evidence verify` alone is never the latch — it o
 that was written before, and a record is self-hashed, signed only when run with `--sign-key`.
 
 Use `/cancel-loop-gate` to cancel manually. While a loop is armed in this project, `/loop-gate`
-refuses to arm another (cancel it first), so nothing running inside the loop can swap the criteria
-the Stop hook executes.
+refuses to arm another (cancel it first), so a later `start` cannot replace the criteria the Stop
+hook executes.
