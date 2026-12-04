@@ -7,6 +7,30 @@ Todas as mudanças relevantes do harness são registradas aqui. O formato segue
 [SemVer](https://semver.org/lang/pt-BR/). A versão do produto descreve o contrato do harness;
 cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.json`.
 
+## [2.15.2] — 2026-12-04
+
+### Segurança
+
+- Lane Kit 1.11.2: o `/deliberate` pré-aprova só chamadas que apenas leem: a checagem do host
+  (`house_session.py families`), `hpp deliberate validate`, `tally`, `stop` e `verify`,
+  `hpp findings check` e a leitura de arquivos. Cada rodada de assento, que executa o comando do
+  próprio assento, e toda escrita (um arquivo, uma worktree do git, `hpp deliberate plan --out`,
+  `hpp deliberate record`) passam agora pelas configurações de permissão do seu host. Antes, qualquer
+  chamada do `house_session.py`, operação de `git worktree`, chamada do `hpp deliberate` e escrita de
+  arquivo rodava sem pedido enquanto o `/deliberate` estava ativo.
+- Operator Kit 1.8.9: o `/loop-gate` e o `/ralph-gate` pré-aprovam só o `loop_gate.py start`, e os
+  dois comandos de cancelamento só o `loop_gate.py cancel`. O `start` recusa enquanto houver um loop
+  armado no projeto (cancele antes com `/cancel-loop-gate`), e o `start --help` mostra a ajuda e sai
+  com erro, de modo que o comando para ali em vez de deixar um turno que poderia armar critérios
+  próprios. Assim, um `start` posterior não substitui os critérios que o hook Stop executa. Antes,
+  qualquer chamada do `loop_gate.py` rodava sem pedido enquanto um desses comandos estava ativo,
+  inclusive um `start` que substituía os critérios.
+
+### Alterado
+
+- CI: o workflow do OpenSSF Scorecard envia os resultados com `github/codeql-action/upload-sarif`
+  4.39.5.
+
 ## [2.15.1] — 2026-11-30
 
 ### Alterado
@@ -2245,6 +2269,7 @@ publicar.
 [2.6.5]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.5
 [2.6.6]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.6
 [2.6.7]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.7
+[2.15.2]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.2
 [2.15.1]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.1
 [2.15.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.0
 [2.14.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.14.0

@@ -8,7 +8,7 @@
       "name": "operator-kit",
       "source": {
         "source": "local",
-        "path": "./frameworks/operator-kit-1.8.8"
+        "path": "./frameworks/operator-kit-1.8.9"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -32,7 +32,7 @@
       "name": "lane-kit",
       "source": {
         "source": "local",
-        "path": "./multi-session/lane-kit-1.11.1"
+        "path": "./multi-session/lane-kit-1.11.2"
       },
       "policy": {
         "installation": "AVAILABLE",

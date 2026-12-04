@@ -3,7 +3,7 @@
   "name": "house-party-protocol",
   "description": "Local-first Python harness for multi-agent coding with Claude Code and Codex CLI: parallel lanes, cross-model maker-checker code review, human approvals bound to artifacts, and a task counts as done only when recorded evidence proves it.",
   "description_pt": "Harness local-first em Python para programação multiagente com Claude Code e Codex CLI: lanes paralelas, revisão de código maker-checker entre famílias de modelo, aprovações humanas vinculadas aos artefatos, e uma tarefa só conta como pronta quando evidência registrada prova isso.",
-  "version": "2.15.1",
+  "version": "2.15.2",
   "owner": {
     "name": "Max Parisi",
     "url": "https://rusharlabs.com"
@@ -31,10 +31,10 @@
     {
       "name": "operator-kit",
       "displayName": "Operator Kit",
-      "source": "./frameworks/operator-kit-1.8.8",
+      "source": "./frameworks/operator-kit-1.8.9",
       "description": "The harness's operational module: executable gates, governed loops, standalone pass@k/pass^k, audit/enforce policy, preflight, spec-driven planning, two read-only checkers and four review lenses answering in hpp.findings/v1.",
       "description_pt": "Módulo operacional do harness: gates executáveis, loops governados, pass@k/pass^k standalone, política audit/enforce, preflight, planejamento spec-driven, dois checkers read-only e quatro lentes de revisão que respondem em hpp.findings/v1.",
-      "version": "1.8.8",
+      "version": "1.8.9",
       "category": "productivity",
       "keywords": [
         "operator",
@@ -67,10 +67,10 @@
     {
       "name": "lane-kit",
       "displayName": "Lane Kit",
-      "source": "./multi-session/lane-kit-1.11.1",
+      "source": "./multi-session/lane-kit-1.11.2",
       "description": "N sessions without collisions. Lane board, cross-model maker!=checker, per-directory lock, git-guard and territory-guard. The checker_router detects Codex, Cursor and Gemini and picks a provider different from the maker's. Best-of-N: compete/select record which of N competing attempts won. House Session: /deliberate and house_session.py seat a panel of two model families, refusing the turn of a seat that wrote; select --deliberation decides a competition with a sealed session. Lane Dashboard: a local page over the board, the lanes and the mailbox where every action is also a terminal command; release-fix, start-review and approve are the operator's hand-offs.",
       "description_pt": "N sessoes sem colisao. Lane board, maker!=checker cross-model, lock por diretorio, git-guard e territory-guard. O checker_router detecta Codex, Cursor e Gemini e escolhe um provider diferente do maker. Best-of-N: compete/select registram qual de N tentativas concorrentes venceu. House Session: /deliberate e house_session.py sentam um painel de duas familias de modelo e recusam o turno de um assento que escreveu; select --deliberation decide uma competicao com uma sessao selada. Lane Dashboard: uma pagina local sobre o quadro, as lanes e o mailbox em que toda acao tambem e um comando de terminal; release-fix, start-review e approve sao os hand-offs do operador.",
-      "version": "1.11.1",
+      "version": "1.11.2",
       "category": "productivity",
       "keywords": [
         "multi-session",

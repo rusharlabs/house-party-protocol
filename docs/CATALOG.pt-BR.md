@@ -12,9 +12,9 @@ Documentos válidos para todos os kits: [`ARCHITECTURE.md`](ARCHITECTURE.md) · 
 | kit | versão | skills | commands | agents | hooks | rules | templates | scripts |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | [kit-forge](#kit-forge) | 1.5.7 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| [operator-kit](#operator-kit) | 1.8.8 | 13 | 4 | 6 | 10 | 13 | 1 | 17 |
+| [operator-kit](#operator-kit) | 1.8.9 | 13 | 4 | 6 | 10 | 13 | 1 | 17 |
 | [continuity-kit](#continuity-kit) | 1.6.1 | 2 | 0 | 0 | 3 | 0 | 12 | 2 |
-| [lane-kit](#lane-kit) | 1.11.1 | 2 | 1 | 0 | 4 | 0 | 7 | 7 |
+| [lane-kit](#lane-kit) | 1.11.2 | 2 | 1 | 0 | 4 | 0 | 7 | 7 |
 | [health-kit](#health-kit) | 1.4.8 | 2 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [claude-dev-kit](#claude-dev-kit) | 1.3.12 | 8 | 0 | 0 | 1 | 0 | 0 | 2 |
 | [supabase-pack](#supabase-pack) | 1.2.6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
