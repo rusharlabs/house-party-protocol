@@ -93,8 +93,8 @@
   "modules": [
     {
       "id": "operator-kit",
-      "version": "1.8.8",
-      "path": "frameworks/operator-kit-1.8.8",
+      "version": "1.8.9",
+      "path": "frameworks/operator-kit-1.8.9",
       "requires": [],
       "integrates_with": [
         "continuity-kit",

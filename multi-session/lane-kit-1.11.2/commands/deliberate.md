@@ -1,7 +1,7 @@
 ---
 description: "Runs a House Session: a panel of read-only seats from two model families, counted, stopped and sealed"
 argument-hint: "<question and options> [--type plan|review|release-gate|incident|design]"
-allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/scripts/house_session.py families:*)", "Bash(python -m hpp deliberate:*)", "Bash(python -m hpp findings check:*)", "Bash(git worktree:*)", "Read", "Write"]
+allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/scripts/house_session.py families:*)", "Bash(python -m hpp deliberate validate:*)", "Bash(python -m hpp deliberate tally:*)", "Bash(python -m hpp deliberate stop:*)", "Bash(python -m hpp deliberate verify:*)", "Bash(python -m hpp findings check:*)", "Read"]
 ---
 
 # /deliberate — a panel you can check afterwards
@@ -29,4 +29,6 @@ Otherwise follow the `house-session` skill of this module for: $ARGUMENTS
 
 A seat whose runner exits 2 wrote to its worktree or answered out of contract: its turn does not
 exist. A seat that exits 1 is not judged — never count it as a vote. You write only the panel, the
-prompts, the judge's answer and the rationale; the seats write nothing.
+prompts, the judge's answer and the rationale; the seats write nothing. Only the read-only checks
+run without asking (the host check, `deliberate validate`, `tally`, `stop`, `verify` and
+`findings check`); every file write, worktree and seat run asks for your permission first.

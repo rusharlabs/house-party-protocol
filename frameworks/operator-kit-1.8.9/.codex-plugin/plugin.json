@@ -1,6 +1,6 @@
 {
   "name": "operator-kit",
-  "version": "1.8.8",
+  "version": "1.8.9",
   "description": "Operator Kit on Codex: 13 skills (adversarial-refuter, claude-md-from-profile, delegate-with-handback, doc-consolidator-dedup, dual-report-builder, gate-sheet-collector, gated-improvement-proposal, live-source-prover, loop-driver, parallel-dispatch, pre-clear-boot-block, rls-audit, supabase-edge-scaffold). This plugin registers skills only; it does not register the module's commands, agents, hooks and rules.",
   "author": {
     "name": "Max Parisi"

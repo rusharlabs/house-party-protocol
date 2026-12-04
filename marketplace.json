@@ -31,10 +31,10 @@
     {
       "name": "operator-kit",
       "displayName": "Operator Kit",
-      "source": "./frameworks/operator-kit-1.8.8",
+      "source": "./frameworks/operator-kit-1.8.9",
       "description": "The harness's operational module: executable gates, governed loops, standalone pass@k/pass^k, audit/enforce policy, preflight, spec-driven planning, two read-only checkers and four review lenses answering in hpp.findings/v1.",
       "description_pt": "Módulo operacional do harness: gates executáveis, loops governados, pass@k/pass^k standalone, política audit/enforce, preflight, planejamento spec-driven, dois checkers read-only e quatro lentes de revisão que respondem em hpp.findings/v1.",
-      "version": "1.8.8",
+      "version": "1.8.9",
       "category": "productivity",
       "keywords": [
         "operator",

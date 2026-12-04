@@ -76,7 +76,8 @@ open(sys.argv[2], 'w', encoding='utf-8').write(line + chr(10))
     && report 0 "round$round T1: no promise -> block, the state survives" \
     || report 1 "round$round T1 failed: $OUT"
 
-  # T2 - promise + the criterion passes
+  # T2 - promise + the criterion passes (T1 left its loop armed, and start refuses an armed loop)
+  python "$HOOK" cancel >/dev/null
   python "$HOOK" start --session s1 --charter "continue" --criteria "\"$PY\" -c \"pass\"" >/dev/null
   write_transcript "terminei <promise>DONE</promise>"
   OUT=$(invoke_hook)
@@ -97,7 +98,8 @@ open(sys.argv[2], 'w', encoding='utf-8').write(line + chr(10))
     && report 0 "round$round T3: the forged text does NOT fool it + the nonce proves a real run" \
     || report 1 "round$round T3 failed: OUT=$OUT nonce_exists=$([ -f "$NONCE" ] && echo yes || echo no)"
 
-  # T4 - iteration ceiling
+  # T4 - iteration ceiling (T3 left its loop armed)
+  python "$HOOK" cancel >/dev/null
   python "$HOOK" start --session s1 --charter "continue" --criteria "\"$PY\" -c \"pass\"" --max-iterations 1 >/dev/null
   python -c "
 import json

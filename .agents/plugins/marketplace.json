@@ -8,7 +8,7 @@
       "name": "operator-kit",
       "source": {
         "source": "local",
-        "path": "./frameworks/operator-kit-1.8.8"
+        "path": "./frameworks/operator-kit-1.8.9"
       },
       "policy": {
         "installation": "AVAILABLE",

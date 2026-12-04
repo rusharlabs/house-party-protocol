@@ -107,13 +107,13 @@ verified copy below (`--host codex`).
 
 ## Install by copy
 
-In the emitted distribution this module lives in `frameworks/operator-kit-1.8.8/`
+In the emitted distribution this module lives in `frameworks/operator-kit-1.8.9/`
 (the directory carries the version — state it once, in `KIT`). The installer is
 `installers/kit-forge-1.5.7/kit_doctor.py`; run it from the distribution root. It plans
 first and writes only on a second, explicit `--apply`:
 
 ```bash
-KIT=frameworks/operator-kit-1.8.8
+KIT=frameworks/operator-kit-1.8.9
 cp -r "$KIT" ../your-repo/operator-kit        # the copy itself (kit_doctor does not copy on claude-code)
 python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
 python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply

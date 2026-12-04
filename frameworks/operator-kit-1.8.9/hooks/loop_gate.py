@@ -203,6 +203,14 @@ def _positive_seconds(raw: str) -> float:
 
 
 def cmd_start(args) -> int:
+    # Why: /loop-gate pre-approves `loop_gate.py start` so that its ```! block can arm the loop, and
+    # the pre-approval lasts for the whole turn the command opens. Without this check, anything
+    # running in that turn could re-arm the loop with criteria of its own choosing, and the Stop hook
+    # runs criteria with shell=True: a command that never asked for permission. Found on 04/12/2026.
+    if _existing_state_path() is not None:
+        print("loop-gate: a loop is already armed in this project; cancel it first with /cancel-loop-gate",
+              file=sys.stderr)
+        return 1
     state = {
         "session_id": args.session or "",
         "goal_id": args.goal,
@@ -302,8 +310,10 @@ def _self_test() -> int:
         import io
         parser = build_parser()
         with contextlib.redirect_stdout(io.StringIO()):
+            remove_state()
             cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", "x"]))
             assert load_state().get("criterion_timeout") == 20, "T5: the default criterion_timeout should be 20"
+            remove_state()
             cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", "x", "--criterion-timeout", "45"]))
             assert load_state().get("criterion_timeout") == 45, "T5: --criterion-timeout should be stored in the state"
         for bad in ("0", "-3", "inf", "nan", "abc"):
@@ -344,9 +354,26 @@ def _self_test() -> int:
         remove_state()
         assert load_state() is None and not LEGACY_STATE_PATH.exists(), "T6: cancel must remove both files"
 
+        # T7: start refuses while a loop is armed (under either name), so the turn a slash command opens
+        # cannot swap the criteria the Stop hook runs; after a cancel it arms again
+        def start(*criteria: str) -> int:
+            return cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", *criteria]))
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            assert start("exit 0") == 0, "T7: start must arm when no loop is armed"
+            assert start("echo swapped") == 1, "T7: start must refuse while a loop is armed"
+            assert load_state()["criteria"] == ["exit 0"], "T7: a refused start must not touch the state"
+            remove_state()
+            LEGACY_STATE_PATH.write_text(json.dumps({"session_id": "s1", "charter": "c", "criteria": []}),
+                                         encoding="utf-8")
+            assert start("echo swapped") == 1, "T7: a loop armed under the legacy name is armed"
+            remove_state()
+            assert start("exit 3") == 0 and load_state()["criteria"] == ["exit 3"], "T7 control: arms after cancel"
+            remove_state()
+
         print("self-test OK — T1 (lie=block), T1b (failing criterion=block), T2 (real done=release+ledger), "
               "T3 (forgery+nonce=proof of real execution), T4 (cap=paused-budget), session isolation, "
-              "T5 (criterion_timeout stored, validated and used), T6 (legacy state read and migrated)")
+              "T5 (criterion_timeout stored, validated and used), T6 (legacy state read and migrated), "
+              "T7 (start refuses while a loop is armed)")
         return 0
     finally:
         STATE_PATH, LEGACY_STATE_PATH, LEDGER_PATH = orig_state, orig_legacy, orig_ledger

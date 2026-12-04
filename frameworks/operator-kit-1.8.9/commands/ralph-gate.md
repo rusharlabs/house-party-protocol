@@ -1,7 +1,7 @@
 ---
 description: "Deprecated alias of /loop-gate (removed in 3.0): arms the loop gate under its former name"
 argument-hint: "the same arguments as /loop-gate"
-allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/hooks/loop_gate.py:*)"]
+allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/hooks/loop_gate.py start:*)"]
 hide-from-slash-command-tool: "true"
 ---
 

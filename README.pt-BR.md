@@ -372,9 +372,9 @@ invocação explícita:
 
 ```bash
 python installers/kit-forge-1.5.7/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo
+  --kit frameworks/operator-kit-1.8.9 --host codex --target ../your-repo
 python installers/kit-forge-1.5.7/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo --apply
+  --kit frameworks/operator-kit-1.8.9 --host codex --target ../your-repo --apply
 ```
 
 O instalador faz parte deste repositório, em `installers/kit-forge-1.5.7/kit_doctor.py`, ao
@@ -432,7 +432,7 @@ Use `hpp skills catalog`, `hpp skills recommend` e `hpp skills graph` para inspe
 
 | módulo | versão | uma linha |
 |---|---|---|
-| `operator-kit` | 1.8.8 | done gate com exit code real, política de comando em `audit` ou `enforce`, loops governados com charter e condições de parada, runner standalone de `pass@k` / `pass^k`, preflight, dois agentes checkers entregues sem `Write` nem `Edit` |
+| `operator-kit` | 1.8.9 | done gate com exit code real, política de comando em `audit` ou `enforce`, loops governados com charter e condições de parada, runner standalone de `pass@k` / `pass^k`, preflight, dois agentes checkers entregues sem `Write` nem `Edit` |
 | `lane-kit` | 1.11.2 | um quadro de lanes para sessões concorrentes: claim, território, liveness, maker ≠ checker, e um roteador que escolhe checker de outro provedor |
 | `continuity-kit` | 1.6.1 | handoff escrito antes de parada ou compactação, comandos de re-derivação em vez de estado lembrado, guardas contra replay de passo concluído |
 | `health-kit` | 1.4.8 | sondas de serviço config-driven que gravam um cache que a statusline lê sem tocar a rede; saúde de serviço separada de saúde de dado |

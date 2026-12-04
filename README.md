@@ -369,9 +369,9 @@ invocation:
 
 ```bash
 python installers/kit-forge-1.5.7/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo
+  --kit frameworks/operator-kit-1.8.9 --host codex --target ../your-repo
 python installers/kit-forge-1.5.7/kit_doctor.py install \
-  --kit frameworks/operator-kit-1.8.8 --host codex --target ../your-repo --apply
+  --kit frameworks/operator-kit-1.8.9 --host codex --target ../your-repo --apply
 ```
 
 The installer is part of this repository, at `installers/kit-forge-1.5.7/kit_doctor.py`, next
@@ -428,7 +428,7 @@ Use `hpp skills catalog`, `hpp skills recommend` and `hpp skills graph` to inspe
 
 | module | version | one line |
 |---|---|---|
-| `operator-kit` | 1.8.8 | done gate with real exit codes, command policy in `audit` or `enforce`, governed loops with charter and stop conditions, standalone `pass@k` / `pass^k` runner, preflight, two checker agents shipped without `Write` or `Edit` |
+| `operator-kit` | 1.8.9 | done gate with real exit codes, command policy in `audit` or `enforce`, governed loops with charter and stop conditions, standalone `pass@k` / `pass^k` runner, preflight, two checker agents shipped without `Write` or `Edit` |
 | `lane-kit` | 1.11.2 | a lane board for concurrent sessions: claim, territory, liveness, maker ≠ checker, and a router that picks a checker from a different provider |
 | `continuity-kit` | 1.6.1 | handoff written before a stop or compaction, re-derivation commands instead of remembered state, guards against replaying finished steps |
 | `health-kit` | 1.4.8 | config-driven service probes that write a cache a statusline reads without touching the network; service health kept apart from data health |

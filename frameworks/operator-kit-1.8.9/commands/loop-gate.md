@@ -1,7 +1,7 @@
 ---
 description: "Arms the /loop-gate: an autonomous loop that only accepts <promise> if the done_gate really passes"
 argument-hint: "--goal G-X | --charter \"prompt\" --criteria \"cmd1\" [\"cmd2\" ...] [--max-iterations N] [--criterion-timeout S]"
-allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/hooks/loop_gate.py:*)"]
+allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/hooks/pyrun.sh --strict ${CLAUDE_PLUGIN_ROOT}/hooks/loop_gate.py start:*)"]
 hide-from-slash-command-tool: "true"
 ---
 
@@ -35,4 +35,6 @@ end-to-end or visual item the criterion is `python -m hpp evidence run ...` (req
 it re-executes the spec. `hpp evidence verify` alone is never the latch — it only re-hashes a record
 that was written before, and a record is self-hashed, signed only when run with `--sign-key`.
 
-Use `/cancel-loop-gate` to cancel manually.
+Use `/cancel-loop-gate` to cancel manually. While a loop is armed in this project, `/loop-gate`
+refuses to arm another (cancel it first), so nothing running inside the loop can swap the criteria
+the Stop hook executes.

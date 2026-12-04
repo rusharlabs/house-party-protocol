@@ -11,10 +11,17 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
 
 ### Security
 
-- Lane Kit 1.11.2: `/deliberate` no longer pre-approves every `house_session.py` call. Its
-  `allowed-tools` covers only the host check (`house_session.py families`), so each seat run, which
-  executes the seat's own command, asks for your permission first. Before, a seat command could run
-  without a prompt while `/deliberate` was active.
+- Lane Kit 1.11.2: `/deliberate` pre-approves only calls that just read: the host check
+  (`house_session.py families`), `hpp deliberate validate`, `tally`, `stop` and `verify`,
+  `hpp findings check`, and reading files. Each seat run, which executes the seat's own command, and
+  every write (a file, a git worktree, `hpp deliberate plan --out`, `hpp deliberate record`) now go
+  through your host's permission settings. Before, any `house_session.py` call, `git worktree`
+  operation, `hpp deliberate` call and file write ran without a prompt while `/deliberate` was active.
+- Operator Kit 1.8.9: `/loop-gate` and `/ralph-gate` pre-approve only `loop_gate.py start`, and the
+  two cancel commands only `loop_gate.py cancel`. `start` refuses while a loop is armed in the project
+  (cancel it first with `/cancel-loop-gate`), so nothing running inside the loop can swap the criteria
+  that the Stop hook executes. Before, any `loop_gate.py` call ran without a prompt while one of these
+  commands was active, including a `start` that replaced the criteria.
 
 ### Changed
 

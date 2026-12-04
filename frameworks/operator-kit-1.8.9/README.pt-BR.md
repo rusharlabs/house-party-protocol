@@ -107,13 +107,13 @@ do Claude Code, e o runtime (scripts e hooks) continua vindo pela cópia verific
 
 ## Instalar por cópia
 
-Na distribuição emitida este módulo vive em `frameworks/operator-kit-1.8.8/`
+Na distribuição emitida este módulo vive em `frameworks/operator-kit-1.8.9/`
 (o diretório carrega a versão — declare-a uma vez, em `KIT`). O instalador é
 `installers/kit-forge-1.5.7/kit_doctor.py`; rode-o da raiz da distribuição. Ele planeja
 primeiro e só escreve numa segunda invocação explícita com `--apply`:
 
 ```bash
-KIT=frameworks/operator-kit-1.8.8
+KIT=frameworks/operator-kit-1.8.9
 cp -r "$KIT" ../your-repo/operator-kit        # the copy itself (kit_doctor does not copy on claude-code)
 python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo
 python installers/kit-forge-1.5.7/kit_doctor.py install --kit "$KIT" --host claude-code --target ../your-repo --apply

@@ -209,7 +209,7 @@ essa renderização.
 
 | módulo | Claude Code | Codex CLI |
 |---|---|---|
-| `operator-kit` 1.8.8 | `native` · plugin + hooks depois de colar o wiring | `explicit-command` · plugin (só skills) + cópia verificada |
+| `operator-kit` 1.8.9 | `native` · plugin + hooks depois de colar o wiring | `explicit-command` · plugin (só skills) + cópia verificada |
 | `kit-forge` 1.5.7 | `explicit-command` · plugin | `explicit-command` · cópia verificada |
 | `lane-kit` 1.11.2 | `native` · plugin + hooks depois de colar o wiring | `explicit-command` · plugin (só skills) + cópia verificada |
 | `continuity-kit` 1.6.1 | `native` · plugin + hooks depois de colar o wiring | `explicit-command` · plugin (só skills) + cópia verificada |
