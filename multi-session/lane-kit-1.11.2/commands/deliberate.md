@@ -22,7 +22,7 @@ Otherwise follow the `house-session` skill of this module for: $ARGUMENTS
    `python -m hpp deliberate plan panel.json --context context.json --out panel.json`.
 2. One git worktree per seat. Round 1 is blind: run every seat through
    `house_session.py seat ... --round 1 -- <the seat's CLI in read-only mode>`, in parallel. Each seat
-   run asks for your permission first: it executes the seat's own command.
+   run goes through your host's permission settings: it executes the seat's own command.
 3. `python -m hpp deliberate stop`. On `continue`, run the next round with `--seen`.
 4. The judge answers in its own lane; over grounded dissent it also writes the rationale.
    Seal with `python -m hpp deliberate record` and check with `python -m hpp deliberate verify`.
@@ -31,4 +31,5 @@ A seat whose runner exits 2 wrote to its worktree or answered out of contract: i
 exist. A seat that exits 1 is not judged — never count it as a vote. You write only the panel, the
 prompts, the judge's answer and the rationale; the seats write nothing. Only the read-only checks
 run without asking (the host check, `deliberate validate`, `tally`, `stop`, `verify` and
-`findings check`); every file write, worktree and seat run asks for your permission first.
+`findings check`); every file write, worktree and seat run goes through your host's permission
+settings.

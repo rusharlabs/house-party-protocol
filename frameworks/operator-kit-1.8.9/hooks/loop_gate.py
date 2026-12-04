@@ -380,11 +380,26 @@ def _self_test() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+class _HelpThenStop(argparse.Action):
+    """`start --help`: print the help and exit 2, so a command block that asked for it arms nothing."""
+
+    def __init__(self, option_strings, dest=argparse.SUPPRESS, default=argparse.SUPPRESS, help=None):
+        super().__init__(option_strings=option_strings, dest=dest, default=default, nargs=0, help=help)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        parser.print_help()
+        parser.exit(2, "loop-gate: printed the help; nothing was armed\n")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="loop_gate.py")
     sub = p.add_subparsers(dest="cmd")
 
-    s = sub.add_parser("start")
+    # Why add_help=False: the /loop-gate block runs `start ... $ARGUMENTS`, and a help that exits 0
+    # ended the block well with nothing armed, leaving the turn free to arm criteria of its own under
+    # the command's pre-approval. The help still prints, and exits 2: the slash command stops there.
+    s = sub.add_parser("start", add_help=False)
+    s.add_argument("-h", "--help", action=_HelpThenStop, help="show this help; arms nothing and exits 2")
     s.add_argument("--charter", required=True)
     s.add_argument("--criteria", nargs="+", required=True)
     s.add_argument("--goal", default=None)

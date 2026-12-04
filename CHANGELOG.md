@@ -19,9 +19,11 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   operation, `hpp deliberate` call and file write ran without a prompt while `/deliberate` was active.
 - Operator Kit 1.8.9: `/loop-gate` and `/ralph-gate` pre-approve only `loop_gate.py start`, and the
   two cancel commands only `loop_gate.py cancel`. `start` refuses while a loop is armed in the project
-  (cancel it first with `/cancel-loop-gate`), so nothing running inside the loop can swap the criteria
-  that the Stop hook executes. Before, any `loop_gate.py` call ran without a prompt while one of these
-  commands was active, including a `start` that replaced the criteria.
+  (cancel it first with `/cancel-loop-gate`), and `start --help` prints the help and exits with an
+  error, so the command stops there instead of leaving a turn that could arm criteria of its own.
+  Nothing running inside the loop can swap the criteria that the Stop hook executes. Before, any
+  `loop_gate.py` call ran without a prompt while one of these commands was active, including a
+  `start` that replaced the criteria.
 
 ### Changed
 
