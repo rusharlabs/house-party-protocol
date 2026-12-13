@@ -7,6 +7,21 @@ All relevant changes to the harness are recorded here. The format follows
 [SemVer](https://semver.org/). The product version describes the harness contract; each module
 keeps its own version in `plugin.json` and in `marketplace.json`.
 
+## [2.15.3] — 2026-12-14
+
+### Security
+
+- The hook runner (`hooks/pyrun.sh`) of Claude Dev Kit 1.3.13, Continuity Kit 1.6.2, Gotcha Memory
+  1.1.10, Health Kit 1.4.9, Lane Kit 1.11.3 and Operator Kit 1.8.10 no longer runs the opened
+  project's `.venv` Python by default. It uses the system `python3`/`python`; set
+  `HPP_PYRUN_USE_VENV=1` in your shell or user settings to use the project's `.venv`. Before,
+  opening a repository that shipped its own `.venv/bin/python` (or `.venv\Scripts\python.exe`) ran
+  that file from the `SessionStart`, `PreToolUse` and `PostToolUse` hooks without a prompt.
+
+### Thanks
+
+- The default `.venv` lookup: Reported by @davepoon while reviewing a plugin directory listing.
+
 ## [2.15.2] — 2026-12-04
 
 ### Security
@@ -2223,6 +2238,7 @@ publishing.
 [2.6.5]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.5
 [2.6.6]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.6
 [2.6.7]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.7
+[2.15.3]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.3
 [2.15.2]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.2
 [2.15.1]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.1
 [2.15.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.0
