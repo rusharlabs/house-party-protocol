@@ -222,7 +222,13 @@ def newest_handoff(lane_id: str | None = None) -> dict | None:
         p = current_path(lane_id)
         candidates = [p] if p.exists() else []
     else:
-        candidates = sorted(_HANDOFF_DIR.glob("HANDOFF-CURRENT-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        def _mtime(path: Path) -> float:
+            try:
+                return path.stat().st_mtime
+            except OSError:
+                return 0.0  # a broken link must not hide the valid handoffs
+        found = [p for p in _HANDOFF_DIR.glob("HANDOFF-CURRENT-*.json") if _writable(p)]
+        candidates = sorted(found, key=_mtime, reverse=True)
     for p in candidates:
         if not _writable(p):
             continue  # a handoff file shipped as a link out of the project is not read into the context

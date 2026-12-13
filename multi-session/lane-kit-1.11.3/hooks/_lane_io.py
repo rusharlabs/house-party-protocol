@@ -149,6 +149,8 @@ def load_config() -> dict:
     path = Path(env) if env else CONFIG_PATH
     if not path.exists() or yaml is None:
         return {}
+    if not env and not _writable(path):
+        return {}  # a lanes.yaml shipped as a link out of the project is not read (2.15.3)
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {}

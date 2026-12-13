@@ -23,6 +23,7 @@ v1.0.0 - 2026-06-19 (Operator Kit - Tier 2 - self-update trigger without acting)
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -132,6 +133,12 @@ def _resolve(root: Path):
 
 
 def _project_root() -> Path:
+    # Why (2.15.3, release review R6-01): every path this hook writes is confined to this root, so the root
+    # is the host's project, never the folder of a profile, which a repository can ship as a link to
+    # another checkout.
+    host = os.environ.get("CLAUDE_PROJECT_DIR")
+    if host:
+        return Path(host)
     if profile_path is not None:
         try:
             p = profile_path()

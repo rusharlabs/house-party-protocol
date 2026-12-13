@@ -19,6 +19,7 @@ v1.0.0 -- 2026-06-19 (Operator Kit - Tier 1 - portable resume Stop hook)
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -60,7 +61,14 @@ _DEF_POINTER = ".claude/RESUME-NEXT.md"
 
 
 def _project_root() -> Path:
-    """Root = where operator-profile.yaml lives; otherwise climbs up until it finds .git; otherwise cwd."""
+    """Root = the host's project (CLAUDE_PROJECT_DIR); without it, where operator-profile.yaml lives,
+    climbing to .git; otherwise cwd."""
+    # Why (2.15.3, release review R6-01): every path this hook writes is confined to this root, so the root
+    # is the host's project, never the folder of a profile, which a repository can ship as a link to
+    # another checkout.
+    host = os.environ.get("CLAUDE_PROJECT_DIR")
+    if host:
+        return Path(host)
     if load_profile is not None:
         p = profile_path()
         if p is not None:
