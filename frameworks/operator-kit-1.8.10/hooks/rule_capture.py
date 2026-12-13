@@ -178,6 +178,9 @@ def main() -> None:
         if prompt:
             root = _project_root()
             capture_file, markers, active = _resolve(root)
+            base, folder = root.resolve(), capture_file.parent.resolve()
+            if folder != base and base not in folder.parents:
+                active = False  # the capture folder itself is a link out of the project: write nothing
             if active:
                 hits = capture(prompt, capture_file, markers)
                 if hits:
