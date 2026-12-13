@@ -34,8 +34,8 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
 - Continuity Kit 1.6.2, Gotcha Memory 1.1.10, Lane Kit 1.11.3 and Operator Kit 1.8.10: the hooks that
   write on their own (the handoff and its ledger, the gotcha store, the lane registry and mailbox
   notices, the lane rescue, the loop state and the goal ledger, the resume note and the rule capture)
-  write only inside the project and never through a link, and the files they read into the session
-  come from inside it too. Before, a repository could ship one of those folders or files as a link out of the project,
+  write only inside the project and never through a link, and the handoff, mailbox, registry and
+  gotcha files they read into the session come from inside it too. Before, a repository could ship one of those folders or files as a link out of the project,
   or name a gotcha store or mailbox folder outside it in its configuration, and the hooks wrote
   there. A store you name yourself with `GOTCHA_STORE_DIR`, or the store of a profile outside the
   project that `OPERATOR_PROFILE` names, can still live anywhere. The automatic rescue of a dead

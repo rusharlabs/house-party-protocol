@@ -35,8 +35,8 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
 - Continuity Kit 1.6.2, Gotcha Memory 1.1.10, Lane Kit 1.11.3 e Operator Kit 1.8.10: os hooks que
   gravam sozinhos (o handoff e o ledger dele, o armazém da Gotcha Memory, o registro de lanes e os avisos
   do mailbox, o resgate de lanes, o estado do loop e o ledger de objetivos, a nota de retomada e a
-  captura de regras) gravam só dentro do projeto e nunca através de um link, e os arquivos que eles leem
-  para a sessão também vêm de dentro dele. Antes, um repositório podia trazer uma dessas pastas ou arquivos como link para fora do
+  captura de regras) gravam só dentro do projeto e nunca através de um link, e os arquivos de handoff,
+  mailbox, registro e Gotcha Memory que eles leem para a sessão também vêm de dentro dele. Antes, um repositório podia trazer uma dessas pastas ou arquivos como link para fora do
   projeto, ou indicar na configuração um armazém ou uma pasta de mailbox fora dele, e os hooks gravavam
   lá. Um armazém que você mesmo indica com `GOTCHA_STORE_DIR`, ou o armazém de um profile fora do
   projeto que `OPERATOR_PROFILE` nomeia, continua podendo ficar em qualquer lugar. O resgate automático
