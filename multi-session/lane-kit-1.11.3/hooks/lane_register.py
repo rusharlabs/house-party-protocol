@@ -89,7 +89,7 @@ def _rescue_evicted(evicted: list) -> list:
             # so is more honest than rescuing the wrong thing.
             notices.append(f"lane {lane_id}: evicted without rescue (no worktree recorded — registered before 1.3.0)")
             continue
-        # Why (2.15.3, release review): the registry is a file the repository can ship, so `worktree` may
+        # Why: the registry is a file the repository can ship, so `worktree` may
         # name any folder, including one built as a bare git repository whose config git would obey when
         # the rescue runs git there. Only a worktree this repository's own git lists is rescued, and the
         # patch is written only inside the project.

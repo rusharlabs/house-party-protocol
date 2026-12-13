@@ -60,7 +60,7 @@ LEDGER = _ROOT / "docs" / "plans" / "_GOAL-LEDGER.md"
 
 
 def _ledger_writable() -> bool:
-    """The goal ledger is not written through a link out of the project (2.15.3, release review)."""
+    """The goal ledger is not written through a link out of the project."""
     try:
         if LEDGER.is_symlink():
             return False

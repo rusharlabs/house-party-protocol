@@ -147,7 +147,7 @@ def capture(lane_id: str, worktree, out_dir=None, budget_seconds: float = DEFAUL
     # so text files come back LF-normalised while binary files round-trip byte-exact. The byte-exact
     # promise holds for binaries and for repositories with autocrlf off; it is not a promise about
     # line endings under autocrlf, and the meta records `autocrlf` so the reader knows which case it is.
-    # Created exclusively (2.15.3, release review): a link already sitting under the generated name would
+    # Created exclusively: a link already sitting under the generated name would
     # carry the write out of the rescue folder; O_EXCL refuses any existing name, a link included.
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
     with os.fdopen(os.open(patch_path, flags, 0o644), "wb") as handle:

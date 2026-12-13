@@ -48,7 +48,7 @@ REGISTRY_PATH = _LANES_DIR / "registry.json"
 def _inside_project(path: Path) -> bool:
     """True when `path` is no link and, links followed on the way, lands under the project root.
 
-    Why (2.15.3, release review of 2026-12-13): the hooks write on their own, and a repository can ship
+    Why: the hooks write on their own, and a repository can ship
     `.claude/...` as a link out of itself, or name a folder outside itself in its `lanes.yaml`.
     """
     try:

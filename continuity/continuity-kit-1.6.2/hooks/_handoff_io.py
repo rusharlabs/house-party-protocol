@@ -42,7 +42,7 @@ def _writable(path: Path) -> bool:
     """True when writing `path` stays inside the project: the path is no link and, links followed on the
     way, lands under the project root.
 
-    Why (2.15.3, release review of 2026-12-13): the hooks write here on their own, and a repository can
+    Why: the hooks write here on their own, and a repository can
     ship `.claude/...` as a link out of itself; following it wrote this kit's files wherever it pointed.
     """
     try:

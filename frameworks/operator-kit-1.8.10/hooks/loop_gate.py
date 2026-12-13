@@ -91,7 +91,7 @@ def load_state() -> dict | None:
 def _stays_in_project(path: Path) -> bool:
     """A fixed path of this hook that lies in the project must not lead out of it through a link.
 
-    Why (2.15.3, release review): the state and the ledgers live under `.claude/` and `docs/plans/`,
+    Why: the state and the ledgers live under `.claude/` and `docs/plans/`,
     folders a repository can ship as links out of itself. A path outside the project to begin with
     (the self-test's temporary folder) is the caller's choice.
     """

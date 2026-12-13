@@ -216,7 +216,7 @@ def _store(store_dir: str | Path | None) -> Path:
         return Path(override)
     project_dir = _host_project_dir()
     cfg, profile, git_root = _profile_config(project_dir)
-    # Why (2.15.3, release review of 2026-12-13): the profile is a file the repository can ship, and the
+    # Why: the profile is a file the repository can ship, and the
     # hooks write the store on their own; a `paths.gotcha_store` outside the project, or a `.claude/gotchas`
     # shipped as a link out of it, wrote this kit's files wherever it pointed. Only an explicit argument or
     # GOTCHA_STORE_DIR (the user's choice) may name a store outside the project.

@@ -133,7 +133,7 @@ def _resolve(root: Path):
 
 
 def _project_root() -> Path:
-    # Why (2.15.3, release review R6-01): every path this hook writes is confined to this root, so the root
+    # Why: every path this hook writes is confined to this root, so the root
     # is the host's project, never the folder of a profile, which a repository can ship as a link to
     # another checkout.
     host = os.environ.get("CLAUDE_PROJECT_DIR")
