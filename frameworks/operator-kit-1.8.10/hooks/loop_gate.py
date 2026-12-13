@@ -70,11 +70,11 @@ def _done_gate():
 
 
 def _existing_state_path() -> Path | None:
-    """The state file to read: the current name first, the legacy name only when it is absent."""
-    if STATE_PATH.exists():
-        return STATE_PATH
-    if LEGACY_STATE_PATH.exists():
-        return LEGACY_STATE_PATH
+    """The state file to read: the current name first, the legacy name only when it is absent. A state
+    file that leads out of the project through a link is not read (2.15.3)."""
+    for path in (STATE_PATH, LEGACY_STATE_PATH):
+        if path.exists():
+            return path if (_stays_in_project(path.parent) and _stays_in_project(path)) else None
     return None
 
 

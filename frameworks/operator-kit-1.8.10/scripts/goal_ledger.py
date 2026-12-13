@@ -416,6 +416,9 @@ def main(argv: list[str]) -> int:
     if not LEDGER.exists():
         print(f"goal_ledger: ledger missing: {LEDGER}", file=sys.stderr)
         return 2
+    if not _ledger_writable():
+        print("goal_ledger: the ledger leads out of the project (a link?); not read", file=sys.stderr)
+        return 2
     text = LEDGER.read_text(encoding="utf-8", errors="replace")
 
     if a.readiness:
