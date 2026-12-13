@@ -216,8 +216,8 @@ def write(data: dict) -> tuple:
 
 
 def newest_handoff(lane_id: str | None = None) -> dict | None:
-    if not _HANDOFF_DIR.is_dir():
-        return None
+    if not _HANDOFF_DIR.is_dir() or not _writable(_HANDOFF_DIR):
+        return None  # a handoff folder that leads out of the project is not read into the context
     if lane_id:
         p = current_path(lane_id)
         candidates = [p] if p.exists() else []

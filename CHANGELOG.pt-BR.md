@@ -37,7 +37,9 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   do mailbox, a nota de retomada e a captura de regras) gravam só dentro do projeto e nunca através de
   um link. Antes, um repositório podia trazer uma dessas pastas ou arquivos como link para fora do
   projeto, ou indicar na configuração um armazém ou uma pasta de mailbox fora dele, e os hooks gravavam
-  lá. Um armazém que você mesmo indica com `GOTCHA_STORE_DIR` continua podendo ficar em qualquer lugar.
+  lá. Um armazém que você mesmo indica com `GOTCHA_STORE_DIR`, ou o armazém de um profile fora do
+  projeto que `OPERATOR_PROFILE` nomeia, continua podendo ficar em qualquer lugar. O resgate automático
+  de uma lane morta agora só roda numa worktree que o git deste repositório lista.
 
 ### Agradecimentos
 

@@ -114,6 +114,8 @@ class _Lock:
         self._acquired = False
 
     def __enter__(self):
+        if not (_writable(self.path.parent) and _writable(self.path)):
+            raise LockError(f"the lanes folder leads out of the project (a link?): {self.path.parent}")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         deadline = time.monotonic() + self.timeout
         while True:

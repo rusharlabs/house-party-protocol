@@ -89,8 +89,19 @@ def _rescue_evicted(evicted: list) -> list:
             # so is more honest than rescuing the wrong thing.
             notices.append(f"lane {lane_id}: evicted without rescue (no worktree recorded — registered before 1.3.0)")
             continue
+        # Why (2.15.3, release review): the registry is a file the repository can ship, so `worktree` may
+        # name any folder, including one built as a bare git repository whose config git would obey when
+        # the rescue runs git there. Only a worktree this repository's own git lists is rescued, and the
+        # patch is written only inside the project.
+        if not _is_own_worktree(target):
+            notices.append(f"lane {lane_id}: evicted without rescue (its worktree is not one of this repository's)")
+            continue
+        out_dir = lane_rescue.default_out_dir()
+        if not _lane_io._inside_project(out_dir):
+            notices.append(f"lane {lane_id}: evicted without rescue (the rescue folder leads out of the project)")
+            continue
         try:
-            ok, info = lane_rescue.capture(lane_id, target)
+            ok, info = lane_rescue.capture(lane_id, target, out_dir=out_dir)
         except Exception:  # noqa: BLE001 -- Why: a rescue that cannot be captured (binary git missing,
             # worktree already gone, patch too large) must not stop the eviction loop nor the boot; the
             # loss is one lane's uncommitted work, and additionalContext says so.
@@ -135,7 +146,7 @@ def _mailbox_dir(cfg: dict) -> Path:
     if not isinstance(rel, str) or not rel or any(ch in rel for ch in "\r\n\x00"):
         return default
     cand = _lane_io._PROJECT_ROOT / rel
-    return cand if _lane_io._inside_project(cand) else default
+    return cand.resolve() if _lane_io._inside_project(cand) else default
 
 
 def _scan_mailbox(lane_id: str, cfg: dict) -> list:
@@ -228,11 +239,31 @@ class _AnnouncedLock:
                 pass
 
 
+def _is_own_worktree(target) -> bool:
+    """`target` is the main worktree or a linked worktree that this repository's git lists."""
+    try:
+        wanted = Path(target).resolve()
+        listed = subprocess.run(["git", "-C", str(_lane_io._PROJECT_ROOT), "worktree", "list", "--porcelain"],
+                                capture_output=True, text=True, timeout=10)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    if listed.returncode != 0:
+        return False
+    for line in listed.stdout.splitlines():
+        if line.startswith("worktree "):
+            try:
+                if Path(line[len("worktree "):]).resolve() == wanted:
+                    return True
+            except OSError:
+                continue
+    return False
+
+
 def _announce_writable(announced: Path) -> bool:
     """The announced-set, its lock and its folder stay inside the project (2.15.3): a mailbox shipped as a
     link out of the project must not make the hooks write there."""
     lock = announced.with_name(announced.name + ".lock")
-    return all(_lane_io._writable(p) for p in (announced.parent, announced, lock))
+    return all(_lane_io._inside_project(p) for p in (announced.parent, announced, lock))
 
 
 def _announced_path(lane_id: str, mailbox_dir: Path) -> Path:

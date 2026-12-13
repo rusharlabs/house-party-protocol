@@ -36,7 +36,9 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   notices, the resume note and the rule capture) write only inside the project and never through a
   link. Before, a repository could ship one of those folders or files as a link out of the project,
   or name a gotcha store or mailbox folder outside it in its configuration, and the hooks wrote
-  there. A store you name yourself with `GOTCHA_STORE_DIR` can still live anywhere.
+  there. A store you name yourself with `GOTCHA_STORE_DIR`, or the store of a profile outside the
+  project that `OPERATOR_PROFILE` names, can still live anywhere. The automatic rescue of a dead
+  lane now runs only on a worktree that this repository's git lists.
 
 ### Thanks
 

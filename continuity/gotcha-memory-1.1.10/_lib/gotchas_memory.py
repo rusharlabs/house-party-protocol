@@ -240,9 +240,10 @@ def _named_by_user(profile: Path, base: Path) -> bool:
     choice, so the store it names is too."""
     named = os.environ.get("OPERATOR_PROFILE")
     try:
-        if not named or Path(named).resolve() != profile.resolve():
+        resolved, root = profile.resolve(), base.resolve()
+        if not named or Path(named).resolve() != resolved:
             return False
-        return not _inside(base, profile)
+        return not (resolved == root or root in resolved.parents)
     except OSError:
         return False
 
@@ -270,8 +271,8 @@ def _no_link(path: Path) -> Path:
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     """Reads JSONL. Missing file -> []. Corrupted lines are skipped (degrades, doesn't crash)."""
-    if not path.exists():
-        return []
+    if not path.exists() or path.is_symlink():
+        return []  # a store file shipped as a link would feed this kit's context from outside (2.15.3)
     out: list[dict[str, Any]] = []
     try:
         with path.open("r", encoding="utf-8") as f:
