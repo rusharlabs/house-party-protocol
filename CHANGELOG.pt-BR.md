@@ -7,6 +7,46 @@ Todas as mudanças relevantes do harness são registradas aqui. O formato segue
 [SemVer](https://semver.org/lang/pt-BR/). A versão do produto descreve o contrato do harness;
 cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.json`.
 
+## [2.15.3] — 2026-12-13
+
+### Segurança
+
+- O executor de hooks (`hooks/pyrun.sh`) do Claude Dev Kit 1.3.13, Continuity Kit 1.6.2, Gotcha
+  Memory 1.1.10, Health Kit 1.4.9, Lane Kit 1.11.3 e Operator Kit 1.8.10 não roda mais, por padrão,
+  o Python do `.venv` do projeto aberto. Ele usa o `python3`/`python` do sistema; defina
+  `HPP_PYRUN_USE_VENV=1` no seu shell ou nas configurações de usuário para usar o `.venv` do projeto.
+  Antes, abrir um repositório que trazia o próprio `.venv/bin/python` (ou `.venv\Scripts\python.exe`)
+  executava esse arquivo pelos hooks `SessionStart`, `PreToolUse` e `PostToolUse`, sem pedir.
+- Health Kit 1.4.9: no `SessionStart`, a sonda de saúde não roda mais os probes de um
+  `operator-profile.yaml` achado no projeto aberto. Antes, um repositório que trazia um rodava o probe
+  `cmd` dele (um comando de shell) e acessava os alvos `http` assim que uma sessão abria nele. Defina
+  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile fora do projeto, para sondar
+  no início da sessão; rodar o `health_probe.py` você mesmo sempre sonda.
+- Operator Kit 1.8.10: o hook `Stop` do loop gate só age sobre um loop armado na sessão que está
+  parando. Antes, um `.claude/loop-gate.local.json` sem id de sessão, que um repositório podia trazer,
+  devolvia o charter dele como próxima instrução e, depois que um `<promise>` era escrito, rodava os
+  critérios dele. O `/loop-gate` agora se recusa a armar sem id de sessão e usa o do host quando o
+  comando não passa nenhum.
+- Operator Kit 1.8.10: o hook `Stop` que grava a nota de retomada e o hook de prompt que captura
+  regras mantêm dentro do projeto todo caminho vindo do `operator-profile.yaml` e descartam quebras de
+  linha neles. Antes, um profile trazido por um repositório podia apontar a nota de retomada para
+  qualquer arquivo que você consegue gravar, fora do projeto, com linhas dele dentro, e mandar os seus
+  prompts capturados para uma pasta fora do projeto.
+- Continuity Kit 1.6.2, Gotcha Memory 1.1.10, Lane Kit 1.11.3 e Operator Kit 1.8.10: os hooks que
+  gravam sozinhos (o handoff e o ledger dele, o armazém da Gotcha Memory, o registro de lanes e os avisos
+  do mailbox, o resgate de lanes, o estado do loop e o ledger de objetivos, a nota de retomada e a
+  captura de regras) gravam só dentro do projeto e nunca através de um link, e os arquivos de handoff,
+  mailbox, registro e Gotcha Memory que eles leem para a sessão também vêm de dentro dele. Antes, um repositório podia trazer uma dessas pastas ou arquivos como link para fora do
+  projeto, ou indicar na configuração um armazém ou uma pasta de mailbox fora dele, e os hooks gravavam
+  lá. Um armazém que você mesmo indica com `GOTCHA_STORE_DIR`, ou o armazém de um profile fora do
+  projeto que `OPERATOR_PROFILE` nomeia, continua podendo ficar em qualquer lugar. O resgate automático
+  de uma lane morta agora só roda numa worktree que o git deste repositório lista.
+
+### Agradecimentos
+
+- A busca padrão pelo `.venv`: Relatado por @davepoon ao revisar uma listagem num diretório de
+  plugins.
+
 ## [2.15.2] — 2026-12-04
 
 ### Segurança
@@ -2269,6 +2309,7 @@ publicar.
 [2.6.5]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.5
 [2.6.6]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.6
 [2.6.7]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.6.7
+[2.15.3]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.3
 [2.15.2]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.2
 [2.15.1]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.1
 [2.15.0]: https://github.com/rusharlabs/house-party-protocol/releases/tag/v2.15.0
