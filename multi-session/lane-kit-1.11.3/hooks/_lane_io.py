@@ -226,8 +226,8 @@ def age_str(entry: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def _read_registry() -> dict:
-    if not REGISTRY_PATH.exists():
-        return {"schema_version": "1.0", "lanes": {}}
+    if not REGISTRY_PATH.exists() or not _writable(REGISTRY_PATH):
+        return {"schema_version": "1.0", "lanes": {}}  # a registry linked out of the project is not read
     try:
         data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or "lanes" not in data:

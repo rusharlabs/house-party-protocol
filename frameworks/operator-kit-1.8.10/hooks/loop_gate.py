@@ -88,7 +88,29 @@ def load_state() -> dict | None:
         return None
 
 
+def _stays_in_project(path: Path) -> bool:
+    """A fixed path of this hook that lies in the project must not lead out of it through a link.
+
+    Why (2.15.3, release review): the state and the ledgers live under `.claude/` and `docs/plans/`,
+    folders a repository can ship as links out of itself. A path outside the project to begin with
+    (the self-test's temporary folder) is the caller's choice.
+    """
+    root, lexical = Path(os.path.abspath(_PROJECT_ROOT)), Path(os.path.abspath(path))
+    if lexical != root and root not in lexical.parents:
+        return True
+    try:
+        base = _PROJECT_ROOT.resolve()
+        if path.is_symlink():
+            return False
+        resolved = path.resolve()
+    except OSError:
+        return False
+    return resolved == base or base in resolved.parents
+
+
 def save_state(state: dict) -> None:
+    if not (_stays_in_project(STATE_PATH.parent) and _stays_in_project(STATE_PATH)):
+        return  # the state folder leads out of the project: write nothing
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
     # the write is the migration: two state files would diverge on the next iteration
@@ -101,6 +123,8 @@ def remove_state() -> None:
 
 
 def append_ledger(event: str, **fields) -> None:
+    if not (_stays_in_project(LEDGER_PATH.parent) and _stays_in_project(LEDGER_PATH)):
+        return  # the handoff folder leads out of the project: write nothing
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     entry = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": event, "lane_id": "solo", **fields}
     with open(LEDGER_PATH, "a", encoding="utf-8") as f:

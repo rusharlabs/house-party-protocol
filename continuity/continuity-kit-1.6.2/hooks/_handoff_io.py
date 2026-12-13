@@ -224,6 +224,8 @@ def newest_handoff(lane_id: str | None = None) -> dict | None:
     else:
         candidates = sorted(_HANDOFF_DIR.glob("HANDOFF-CURRENT-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
     for p in candidates:
+        if not _writable(p):
+            continue  # a handoff file shipped as a link out of the project is not read into the context
         try:
             return json.loads(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001

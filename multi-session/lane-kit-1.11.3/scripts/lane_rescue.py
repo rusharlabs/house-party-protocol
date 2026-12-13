@@ -147,7 +147,10 @@ def capture(lane_id: str, worktree, out_dir=None, budget_seconds: float = DEFAUL
     # so text files come back LF-normalised while binary files round-trip byte-exact. The byte-exact
     # promise holds for binaries and for repositories with autocrlf off; it is not a promise about
     # line endings under autocrlf, and the meta records `autocrlf` so the reader knows which case it is.
-    with open(patch_path, "wb") as handle:
+    # Created exclusively (2.15.3, release review): a link already sitting under the generated name would
+    # carry the write out of the rescue folder; O_EXCL refuses any existing name, a link included.
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    with os.fdopen(os.open(patch_path, flags, 0o644), "wb") as handle:
         handle.write(patch)
 
     meta = {
@@ -164,7 +167,8 @@ def capture(lane_id: str, worktree, out_dir=None, budget_seconds: float = DEFAUL
         # "true" means text files are LF-normalised by git on both sides; binaries are exact either way.
         "autocrlf": _autocrlf(wt),
     }
-    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    with os.fdopen(os.open(meta_path, flags, 0o644), "wb") as handle:
+        handle.write(json.dumps(meta, indent=2, ensure_ascii=False).encode("utf-8"))
 
     info = dict(meta)
     info.update({"empty": False, "patch": str(patch_path), "meta": str(meta_path)})

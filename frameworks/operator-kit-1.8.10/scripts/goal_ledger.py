@@ -59,6 +59,17 @@ _ROOT = _resolve_root()
 LEDGER = _ROOT / "docs" / "plans" / "_GOAL-LEDGER.md"
 
 
+def _ledger_writable() -> bool:
+    """The goal ledger is not written through a link out of the project (2.15.3, release review)."""
+    try:
+        if LEDGER.is_symlink():
+            return False
+        base, resolved = _ROOT.resolve(), LEDGER.resolve()
+    except OSError:
+        return False
+    return resolved == base or base in resolved.parents
+
+
 # ───────────────────────── parsing (pure) ──────────────────────────
 def _split_row(line: str) -> list[str]:
     s = line.strip()
@@ -413,6 +424,9 @@ def main(argv: list[str]) -> int:
         if not ok:
             print(f"goal_ledger: readiness refused — {err}", file=sys.stderr)
             return 2
+        if not _ledger_writable():
+            print("goal_ledger: the ledger leads out of the project (a link?); not written", file=sys.stderr)
+            return 2
         LEDGER.write_text(new, encoding="utf-8")
         print(f"goal_ledger: {gid} -> Readiness = '{level}' (evidence: {a.evidence[:60]!r})")
         return 0
@@ -423,6 +437,9 @@ def main(argv: list[str]) -> int:
         if not changed:
             print(f"goal_ledger: goal '{gid}' not found in the ledger", file=sys.stderr)
             return 1
+        if not _ledger_writable():
+            print("goal_ledger: the ledger leads out of the project (a link?); not written", file=sys.stderr)
+            return 2
         LEDGER.write_text(new, encoding="utf-8")
         print(f"goal_ledger: {gid} → Status = '{new_status}' ✅")
         return 0

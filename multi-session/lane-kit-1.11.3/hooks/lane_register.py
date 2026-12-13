@@ -160,6 +160,8 @@ def _scan_mailbox(lane_id: str, cfg: dict) -> list:
         return []
     unread = []
     for f in sorted(mailbox_dir.glob("*.md")):
+        if not _lane_io._inside_project(f):
+            continue  # a message shipped as a link out of the project is not read (2.15.3)
         try:
             text = f.read_text(encoding="utf-8", errors="replace")
         except OSError:
