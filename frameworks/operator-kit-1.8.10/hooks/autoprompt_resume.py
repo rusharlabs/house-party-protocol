@@ -77,6 +77,26 @@ def _project_root() -> Path:
     return cur
 
 
+def _confined(root: Path, rel, default: str, suffix: str = "") -> Path:
+    """A path from the profile stays inside the project; anything else falls back to the default.
+
+    Fixed on 2026-12-13 (2.15.3): the profile is a file the opened repository can ship, and this hook
+    wrote wherever `paths.resume_pointer` pointed and copied `paths.boot_doc` into it with its line
+    breaks, so a profile could plant, say, a `.pth` line that the next Python run imports.
+    """
+    if not isinstance(rel, str) or not rel or any(ch in rel for ch in "\r\n\x00"):
+        return root / default
+    if suffix and not rel.lower().endswith(suffix):
+        return root / default
+    cand = root / rel
+    try:
+        resolved, base = cand.resolve(), root.resolve()
+    except OSError:
+        return root / default
+    if resolved != base and base not in resolved.parents:
+        return root / default
+    return cand
+
 def _cfg(root: Path):
     prof = load_profile() if load_profile is not None else {}
     state = get(prof, "paths.state_ssot", _DEF_STATE) if prof else _DEF_STATE
@@ -89,7 +109,8 @@ def _cfg(root: Path):
     boot = _resolve_state(boot, root, "autoprompt_resume")
     pointer = get(prof, "paths.resume_pointer", _DEF_POINTER) if prof else _DEF_POINTER
     lang = get(prof, "language", "pt-BR") if prof else "pt-BR"
-    return (root / state, root / boot, root / pointer, lang)
+    return (_confined(root, state, _DEF_STATE), _confined(root, boot, _DEF_BOOT),
+            _confined(root, pointer, _DEF_POINTER, ".md"), lang)
 
 
 def _open_pending_items(state: Path, limit: int = 25) -> list[str]:
@@ -159,7 +180,11 @@ def main() -> None:
             pass
         root = _project_root()
         _, _, pointer, _ = _cfg(root)
+        base = root.resolve()
         pointer.parent.mkdir(parents=True, exist_ok=True)
+        resolved = pointer.resolve()
+        if resolved != base and base not in resolved.parents:
+            sys.exit(0)  # the default folder itself is a link out of the project: write nothing
         pointer.write_text(_build(), encoding="utf-8")
     except Exception:
         pass  # a resume hook must never break the flow

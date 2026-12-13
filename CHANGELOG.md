@@ -7,7 +7,7 @@ All relevant changes to the harness are recorded here. The format follows
 [SemVer](https://semver.org/). The product version describes the harness contract; each module
 keeps its own version in `plugin.json` and in `marketplace.json`.
 
-## [2.15.3] — 2026-12-14
+## [2.15.3] — 2026-12-13
 
 ### Security
 
@@ -26,6 +26,11 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   stopping. Before, a `.claude/loop-gate.local.json` with no session id, which a repository could
   ship, re-fed its own charter and, once a `<promise>` was written, ran its criteria. `/loop-gate`
   now refuses to arm without a session id and takes the host's when the command passes none.
+- Operator Kit 1.8.10: the `Stop` hook that writes the resume note and the prompt hook that captures
+  rules keep every path from `operator-profile.yaml` inside the project and drop line breaks from
+  them. Before, a profile shipped by a repository could point the resume note at any file you can
+  write, outside the project, with lines of its own in it, and send your captured prompts to a
+  folder outside the project.
 
 ### Thanks
 

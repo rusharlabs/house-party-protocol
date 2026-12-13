@@ -319,10 +319,10 @@ def _self_test() -> int:
         parser = build_parser()
         with contextlib.redirect_stdout(io.StringIO()):
             remove_state()
-            cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", "x"]))
+            cmd_start(parser.parse_args(["start", "--session", "s1", "--charter", "c", "--criteria", "x"]))
             assert load_state().get("criterion_timeout") == 20, "T5: the default criterion_timeout should be 20"
             remove_state()
-            cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", "x", "--criterion-timeout", "45"]))
+            cmd_start(parser.parse_args(["start", "--session", "s1", "--charter", "c", "--criteria", "x", "--criterion-timeout", "45"]))
             assert load_state().get("criterion_timeout") == 45, "T5: --criterion-timeout should be stored in the state"
         for bad in ("0", "-3", "inf", "nan", "abc"):
             try:
@@ -365,7 +365,7 @@ def _self_test() -> int:
         # T7: start refuses while a loop is armed (under either name), so the turn a slash command opens
         # cannot swap the criteria the Stop hook runs; after a cancel it arms again
         def start(*criteria: str) -> int:
-            return cmd_start(parser.parse_args(["start", "--charter", "c", "--criteria", *criteria]))
+            return cmd_start(parser.parse_args(["start", "--session", "s1", "--charter", "c", "--criteria", *criteria]))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             assert start("exit 0") == 0, "T7: start must arm when no loop is armed"
             assert start("echo swapped") == 1, "T7: start must refuse while a loop is armed"

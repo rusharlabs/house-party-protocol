@@ -103,6 +103,24 @@ def _ensure_header(capture_file: Path) -> None:
     )
 
 
+def _confined_dir(root: Path, rel, default: str) -> Path:
+    """The capture folder from the profile stays inside the project; otherwise the default (2.15.3).
+
+    The profile is a file the opened repository can ship; an absolute or escaping `paths.memory_dir`
+    sent the user's own prompts to a folder outside the project.
+    """
+    if not isinstance(rel, str) or not rel or any(ch in rel for ch in "\r\n\x00"):
+        return root / default
+    cand = root / rel
+    try:
+        resolved, base = cand.resolve(), root.resolve()
+    except OSError:
+        return root / default
+    if resolved != base and base not in resolved.parents:
+        return root / default
+    return cand
+
+
 def _resolve(root: Path):
     prof = load_profile() if load_profile is not None else {}
     mem_dir = get(prof, "paths.memory_dir", _DEF_MEMORY_DIR) if (prof and get) else _DEF_MEMORY_DIR
@@ -110,7 +128,7 @@ def _resolve(root: Path):
     active = get(prof, "memory.rule_capture", "on") if (prof and get) else "on"
     if not isinstance(markers, list) or not markers:
         markers = _DEF_MARKERS
-    return (root / mem_dir / _DEF_CAPTURE_FILE, markers, str(active).lower() not in ("off", "false", "0", "no"))
+    return (_confined_dir(root, mem_dir, _DEF_MEMORY_DIR) / _DEF_CAPTURE_FILE, markers, str(active).lower() not in ("off", "false", "0", "no"))
 
 
 def _project_root() -> Path:

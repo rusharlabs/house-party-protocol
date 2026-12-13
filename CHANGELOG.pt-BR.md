@@ -7,7 +7,7 @@ Todas as mudanças relevantes do harness são registradas aqui. O formato segue
 [SemVer](https://semver.org/lang/pt-BR/). A versão do produto descreve o contrato do harness;
 cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.json`.
 
-## [2.15.3] — 2026-12-14
+## [2.15.3] — 2026-12-13
 
 ### Segurança
 
@@ -27,6 +27,11 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   devolvia o charter dele como próxima instrução e, depois que um `<promise>` era escrito, rodava os
   critérios dele. O `/loop-gate` agora se recusa a armar sem id de sessão e usa o do host quando o
   comando não passa nenhum.
+- Operator Kit 1.8.10: o hook `Stop` que grava a nota de retomada e o hook de prompt que captura
+  regras mantêm dentro do projeto todo caminho vindo do `operator-profile.yaml` e descartam quebras de
+  linha neles. Antes, um profile trazido por um repositório podia apontar a nota de retomada para
+  qualquer arquivo que você consegue gravar, fora do projeto, com linhas dele dentro, e mandar os seus
+  prompts capturados para uma pasta fora do projeto.
 
 ### Agradecimentos
 
