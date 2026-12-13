@@ -66,15 +66,25 @@ def _session_start_allowed() -> bool:
     Fixed on 2026-12-13 (2.15.3): the hook ran the `cmd` probes (shell=True) and fetched the `http`
     targets of the first operator-profile.yaml found walking up from the project, so a repository that
     shipped that file ran its command as soon as a session opened in it. Allowed at SessionStart:
-    HPP_HEALTH_PROBES=1, a profile named by OPERATOR_PROFILE, or the kit's own profile.
+    HPP_HEALTH_PROBES=1, a profile outside the project named by OPERATOR_PROFILE, or the kit's own
+    profile.
     """
-    if os.environ.get("HPP_HEALTH_PROBES") == "1" or os.environ.get("OPERATOR_PROFILE"):
+    if os.environ.get("HPP_HEALTH_PROBES") == "1":
         return True
     p = profile_path() if load_profile is not None else None
     if p is None:
         return False
     try:
-        return Path(p).resolve().parent == Path(__file__).resolve().parents[1]
+        resolved = Path(p).resolve()
+        if resolved.parent == Path(__file__).resolve().parents[1]:
+            return True  # the kit's own profile
+        # Judge the profile actually resolved, not the variable being set: the loader falls back to the
+        # project's profile when OPERATOR_PROFILE names a missing file.
+        named = os.environ.get("OPERATOR_PROFILE")
+        if not named or Path(named).resolve() != resolved:
+            return False
+        project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        return project != resolved.parent and project not in resolved.parents
     except OSError:
         return False
 

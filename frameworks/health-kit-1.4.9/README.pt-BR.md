@@ -60,7 +60,7 @@ Instala o hook `SessionStart` (refresh automático do cache a cada sessão nova)
 `${CLAUDE_PLUGIN_ROOT}`. No `SessionStart` o hook não roda os probes de um
 `operator-profile.yaml` que ele acha no projeto, porque um repositório que você acabou de abrir
 pode trazer um cujo probe `cmd` roda um comando dele: defina `HPP_HEALTH_PROBES=1` no seu shell ou
-nas configurações de usuário (ou aponte `OPERATOR_PROFILE` para o seu profile) para liberar. Rodar
+nas configurações de usuário (ou aponte `OPERATOR_PROFILE` para o seu profile fora do projeto) para liberar. Rodar
 o `health_probe.py` você mesmo sempre sonda. A **statusLine continua manual** — rode `wire_statusline.py`
 (limite do Claude Code: plugin não embute `statusLine`).
 

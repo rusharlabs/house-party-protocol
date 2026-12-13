@@ -20,7 +20,7 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
 - Health Kit 1.4.9: no `SessionStart`, a sonda de saúde não roda mais os probes de um
   `operator-profile.yaml` achado no projeto aberto. Antes, um repositório que trazia um rodava o probe
   `cmd` dele (um comando de shell) e acessava os alvos `http` assim que uma sessão abria nele. Defina
-  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile, para sondar no início da
+  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile fora do projeto, para sondar no início da
   sessão; rodar o `health_probe.py` você mesmo sempre sonda.
 - Operator Kit 1.8.10: o hook `Stop` do loop gate só age sobre um loop armado na sessão que está
   parando. Antes, um `.claude/loop-gate.local.json` sem id de sessão, que um repositório podia trazer,
