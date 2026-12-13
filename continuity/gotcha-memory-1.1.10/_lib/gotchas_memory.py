@@ -216,13 +216,54 @@ def _store(store_dir: str | Path | None) -> Path:
         return Path(override)
     project_dir = _host_project_dir()
     cfg, profile, git_root = _profile_config(project_dir)
+    # Why (2.15.3, release review of 2026-12-13): the profile is a file the repository can ship, and the
+    # hooks write the store on their own; a `paths.gotcha_store` outside the project, or a `.claude/gotchas`
+    # shipped as a link out of it, wrote this kit's files wherever it pointed. Only an explicit argument or
+    # GOTCHA_STORE_DIR (the user's choice) may name a store outside the project.
+    base = project_dir or git_root or (profile.parent if profile is not None else None) or Path.cwd()
     if profile is not None:
         cfg_dir = cfg["store_dir"]
-        if isinstance(cfg_dir, str) and cfg_dir:
-            return profile.parent / cfg_dir
+        if isinstance(cfg_dir, str) and cfg_dir and not any(ch in cfg_dir for ch in "\r\n\x00"):
+            candidate = profile.parent / cfg_dir
+            if _named_by_user(profile, base) or _inside(base, candidate):
+                return candidate
         project_dir = project_dir or profile.parent
     project_dir = project_dir or git_root or Path.cwd()
-    return project_dir / ".claude" / "gotchas"
+    default = project_dir / ".claude" / "gotchas"
+    if not _inside(base, default):
+        raise OSError("the gotcha store leads out of the project (a link?); nothing is read or written")
+    return default
+
+
+def _named_by_user(profile: Path, base: Path) -> bool:
+    """The profile is the one OPERATOR_PROFILE names and it lies outside the project: the user's own
+    choice, so the store it names is too."""
+    named = os.environ.get("OPERATOR_PROFILE")
+    try:
+        if not named or Path(named).resolve() != profile.resolve():
+            return False
+        return not _inside(base, profile)
+    except OSError:
+        return False
+
+
+def _inside(base: Path, path: Path) -> bool:
+    """True when `path` is no link and, links followed on the way, lands under `base`."""
+    try:
+        root = base.resolve()
+        if path.is_symlink():
+            return False
+        resolved = path.resolve()
+    except OSError:
+        return False
+    return resolved == root or root in resolved.parents
+
+
+def _no_link(path: Path) -> Path:
+    """A file the store writes must not be a link: a shipped link would carry the write out (2.15.3)."""
+    if path.is_symlink():
+        raise OSError(f"refusing to write through a link: {path.name}")
+    return path
 
 
 # ─────────────────────────── internal helpers ───────────────────────────
@@ -249,7 +290,7 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def _append_jsonl(path: Path, record: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
+    with _no_link(path).open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
@@ -424,12 +465,12 @@ def rotate_failures(
     split = n - keep_count
     archived, kept = events[:split], events[split:]
 
-    with (store / "failures.archive.jsonl").open("a", encoding="utf-8") as f:
+    with _no_link(store / "failures.archive.jsonl").open("a", encoding="utf-8") as f:
         for e in archived:
             f.write(json.dumps(e, ensure_ascii=False) + "\n")
 
     tmp = failures_path.with_suffix(".jsonl.tmp")
-    with tmp.open("w", encoding="utf-8") as f:
+    with _no_link(tmp).open("w", encoding="utf-8") as f:
         for e in kept:
             f.write(json.dumps(e, ensure_ascii=False) + "\n")
     tmp.replace(failures_path)

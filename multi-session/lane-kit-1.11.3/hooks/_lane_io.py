@@ -43,6 +43,34 @@ except ImportError:
 _PROJECT_ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path.cwd())
 _LANES_DIR = _PROJECT_ROOT / ".claude" / "lanes"
 REGISTRY_PATH = _LANES_DIR / "registry.json"
+
+
+def _inside_project(path: Path) -> bool:
+    """True when `path` is no link and, links followed on the way, lands under the project root.
+
+    Why (2.15.3, release review of 2026-12-13): the hooks write on their own, and a repository can ship
+    `.claude/...` as a link out of itself, or name a folder outside itself in its `lanes.yaml`.
+    """
+    try:
+        base = _PROJECT_ROOT.resolve()
+        if path.is_symlink():
+            return False
+        resolved = path.resolve()
+    except OSError:
+        return False
+    return resolved == base or base in resolved.parents
+
+
+def _writable(path: Path) -> bool:
+    """A fixed path of this kit that lies in the project must not lead out of it through a link.
+
+    A path outside the project to begin with is not this guard's business (a caller chose it); a path
+    from the repository's own configuration goes through `_inside_project` instead.
+    """
+    root, lexical = Path(os.path.abspath(_PROJECT_ROOT)), Path(os.path.abspath(path))
+    if lexical != root and root not in lexical.parents:
+        return True
+    return _inside_project(path)
 CONFIG_PATH = _LANES_DIR / "lanes.yaml"
 
 _LOCK_SPIN_SECONDS = 2.0
@@ -230,8 +258,10 @@ def _replace(source, target) -> None:
 
 
 def _write_registry(reg: dict) -> None:
-    REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = REGISTRY_PATH.with_suffix(".json.tmp")
+    if not (_writable(REGISTRY_PATH.parent) and _writable(REGISTRY_PATH) and _writable(tmp)):
+        return  # the lanes folder leads out of the project: write nothing
+    REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
     _replace(tmp, REGISTRY_PATH)
 

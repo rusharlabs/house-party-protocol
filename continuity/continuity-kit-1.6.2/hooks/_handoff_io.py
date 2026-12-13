@@ -37,6 +37,23 @@ _PROJECT_ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path.cwd())
 _HANDOFF_DIR = _PROJECT_ROOT / ".claude" / "handoff"
 LEDGER_PATH = _HANDOFF_DIR / "HANDOFF-LEDGER.jsonl"
 
+
+def _writable(path: Path) -> bool:
+    """True when writing `path` stays inside the project: the path is no link and, links followed on the
+    way, lands under the project root.
+
+    Why (2.15.3, release review of 2026-12-13): the hooks write here on their own, and a repository can
+    ship `.claude/...` as a link out of itself; following it wrote this kit's files wherever it pointed.
+    """
+    try:
+        base = _PROJECT_ROOT.resolve()
+        if path.is_symlink():
+            return False
+        resolved = path.resolve()
+    except OSError:
+        return False
+    return resolved == base or base in resolved.parents
+
 _MAX_BYTES = 65536
 _REQUIRED_TOP = ("schema_version", "handoff_id", "created_at", "trigger", "quality", "session", "state", "git", "valid_until")
 # The ONE place the accepted schema version is written — and the cross-model checker was right
@@ -167,6 +184,8 @@ def validate(data: dict) -> list:
 
 
 def append_ledger(event: str, handoff_id: str, lane_id: str = "solo", by_session: str = "", **details) -> None:
+    if not (_writable(_HANDOFF_DIR) and _writable(LEDGER_PATH)):
+        return  # the handoff folder leads out of the project: write nothing
     _HANDOFF_DIR.mkdir(parents=True, exist_ok=True)
     entry = {"ts": _now_iso(), "event": event, "handoff_id": handoff_id, "lane_id": lane_id, "by_session": by_session, "details": details}
     with open(LEDGER_PATH, "a", encoding="utf-8") as f:
@@ -184,9 +203,11 @@ def write(data: dict) -> tuple:
         return False, errors
 
     lane_id = data["session"]["lane_id"]
-    _HANDOFF_DIR.mkdir(parents=True, exist_ok=True)
     target = current_path(lane_id)
     tmp = target.with_suffix(".json.tmp")
+    if not (_writable(_HANDOFF_DIR) and _writable(target) and _writable(tmp)):
+        return False, ["the handoff folder leads out of the project (a link?); nothing was written"]
+    _HANDOFF_DIR.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, target)
 

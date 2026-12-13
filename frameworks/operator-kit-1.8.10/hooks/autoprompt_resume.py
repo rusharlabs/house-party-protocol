@@ -147,7 +147,9 @@ def _build() -> str:
     root = _project_root()
     state, boot, _pointer, _lang = _cfg(root)
     now = datetime.now(_BRT).strftime("%Y-%m-%d %H:%M BRT")
-    pend = _open_pending_items(state)
+    base, read_from = root.resolve(), state.resolve()
+    # the default state path can itself be a link out of the project: read nothing from it (2.15.3)
+    pend = _open_pending_items(state) if (read_from == base or base in read_from.parents) else []
     commits = _recent_commits(root)
     boot_rel = boot.relative_to(root) if boot.is_relative_to(root) else boot
     state_rel = state.relative_to(root) if state.is_relative_to(root) else state

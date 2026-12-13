@@ -150,6 +150,16 @@ def main() -> None:
 def _self_test() -> None:
     import tempfile
 
+    # Why (2.15.3, release review): an EXPECTED_ROOT or ALLOW_CROSS_ROOT inherited from the machine
+    # anchored the fixtures elsewhere; the self-test sets them only in the cases that test them.
+    inherited = {k: os.environ.pop(k) for k in ("EXPECTED_ROOT", "ALLOW_CROSS_ROOT") if k in os.environ}
+    try:
+        _self_test_body(tempfile)
+    finally:
+        os.environ.update(inherited)
+
+
+def _self_test_body(tempfile) -> None:
     with tempfile.TemporaryDirectory() as td:
         base = Path(td).resolve()
         repo_a = base / "repoA"

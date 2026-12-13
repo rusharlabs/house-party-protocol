@@ -20,8 +20,8 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
 - Health Kit 1.4.9: no `SessionStart`, a sonda de saúde não roda mais os probes de um
   `operator-profile.yaml` achado no projeto aberto. Antes, um repositório que trazia um rodava o probe
   `cmd` dele (um comando de shell) e acessava os alvos `http` assim que uma sessão abria nele. Defina
-  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile fora do projeto, para sondar no início da
-  sessão; rodar o `health_probe.py` você mesmo sempre sonda.
+  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile fora do projeto, para sondar
+  no início da sessão; rodar o `health_probe.py` você mesmo sempre sonda.
 - Operator Kit 1.8.10: o hook `Stop` do loop gate só age sobre um loop armado na sessão que está
   parando. Antes, um `.claude/loop-gate.local.json` sem id de sessão, que um repositório podia trazer,
   devolvia o charter dele como próxima instrução e, depois que um `<promise>` era escrito, rodava os
@@ -32,6 +32,12 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   linha neles. Antes, um profile trazido por um repositório podia apontar a nota de retomada para
   qualquer arquivo que você consegue gravar, fora do projeto, com linhas dele dentro, e mandar os seus
   prompts capturados para uma pasta fora do projeto.
+- Continuity Kit 1.6.2, Gotcha Memory 1.1.10, Lane Kit 1.11.3 e Operator Kit 1.8.10: os hooks que
+  gravam sozinhos (o handoff e o ledger dele, o armazém da Gotcha Memory, o registro de lanes e os avisos
+  do mailbox, a nota de retomada e a captura de regras) gravam só dentro do projeto e nunca através de
+  um link. Antes, um repositório podia trazer uma dessas pastas ou arquivos como link para fora do
+  projeto, ou indicar na configuração um armazém ou uma pasta de mailbox fora dele, e os hooks gravavam
+  lá. Um armazém que você mesmo indica com `GOTCHA_STORE_DIR` continua podendo ficar em qualquer lugar.
 
 ### Agradecimentos
 

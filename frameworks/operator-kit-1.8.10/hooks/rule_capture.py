@@ -178,9 +178,13 @@ def main() -> None:
         if prompt:
             root = _project_root()
             capture_file, markers, active = _resolve(root)
-            base, folder = root.resolve(), capture_file.parent.resolve()
-            if folder != base and base not in folder.parents:
-                active = False  # the capture folder itself is a link out of the project: write nothing
+            base = root.resolve()
+            if capture_file.is_symlink() or capture_file.parent.is_symlink():
+                active = False  # a shipped link would carry the append out of the project
+            else:
+                target = capture_file.resolve()
+                if target != base and base not in target.parents:
+                    active = False  # the capture folder itself leads out of the project: write nothing
             if active:
                 hits = capture(prompt, capture_file, markers)
                 if hits:

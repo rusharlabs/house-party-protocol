@@ -128,7 +128,14 @@ def _addressed_to(text: str, lane_id: str) -> bool:
 
 
 def _mailbox_dir(cfg: dict) -> Path:
-    return _lane_io._PROJECT_ROOT / _lane_io.get(cfg, "mailbox.dir", ".claude/lanes/mailbox")
+    # Why (2.15.3): `lanes.yaml` is a file the repository can ship; a `mailbox.dir` outside the project
+    # (absolute, `..` or a link) made the hooks write their lock and `.announced` files there.
+    default = _lane_io._PROJECT_ROOT / ".claude/lanes/mailbox"
+    rel = _lane_io.get(cfg, "mailbox.dir", ".claude/lanes/mailbox")
+    if not isinstance(rel, str) or not rel or any(ch in rel for ch in "\r\n\x00"):
+        return default
+    cand = _lane_io._PROJECT_ROOT / rel
+    return cand if _lane_io._inside_project(cand) else default
 
 
 def _scan_mailbox(lane_id: str, cfg: dict) -> list:
@@ -219,6 +226,13 @@ class _AnnouncedLock:
                 os.rmdir(self.path)
             except OSError:
                 pass
+
+
+def _announce_writable(announced: Path) -> bool:
+    """The announced-set, its lock and its folder stay inside the project (2.15.3): a mailbox shipped as a
+    link out of the project must not make the hooks write there."""
+    lock = announced.with_name(announced.name + ".lock")
+    return all(_lane_io._writable(p) for p in (announced.parent, announced, lock))
 
 
 def _announced_path(lane_id: str, mailbox_dir: Path) -> Path:
@@ -331,6 +345,8 @@ def handle_register(payload: dict) -> dict:
             parts.append(_mailbox_notice(lane_id, unread, "unread"))
             try:
                 mailbox_dir = _mailbox_dir(cfg)
+                if not _announce_writable(_announced_path(lane_id, mailbox_dir)):
+                    raise OSError("the mailbox folder leads out of the project; nothing is written")
                 with _AnnouncedLock(_announced_path(lane_id, mailbox_dir)):
                     _mark_announced(lane_id, mailbox_dir, unread)
             except Exception:  # noqa: BLE001 -- Why: the announced-set only stops the heartbeat from
@@ -350,12 +366,19 @@ def _announce_new_mail(lane_id: str) -> dict:
     files = _scan_mailbox(lane_id, cfg)
     if not files:
         return {}  # nothing addressed to this lane: no lock, and nothing written (no mailbox, no directory)
+    if not _announce_writable(_announced_path(lane_id, mailbox_dir)):
+        return {}  # the mailbox leads out of the project: no lock, nothing written, nothing said
     # query and mark under ONE per-lane lock: two beats of the same lane never announce a message twice
-    with _AnnouncedLock(_announced_path(lane_id, mailbox_dir)):
-        fresh = _not_yet_announced(lane_id, mailbox_dir, files)
-        if not fresh:
-            return {}
-        _mark_announced(lane_id, mailbox_dir, fresh)
+    try:
+        with _AnnouncedLock(_announced_path(lane_id, mailbox_dir)):
+            fresh = _not_yet_announced(lane_id, mailbox_dir, files)
+            if not fresh:
+                return {}
+            _mark_announced(lane_id, mailbox_dir, fresh)
+    except _lane_io.LockError:
+        raise
+    except OSError:
+        return {}  # the announced-set could not be written: say nothing rather than repeat it
     return {"hookSpecificOutput": {"hookEventName": "PostToolUse",
                                    "additionalContext": _mailbox_notice(lane_id, fresh, "new")}}
 
