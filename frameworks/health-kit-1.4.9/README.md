@@ -36,7 +36,7 @@ health-kit/
 ├── statusline/
 │   └── statusline.py             ← composable bar; 'health' segment with per-service detail
 ├── hooks/
-│   ├── hooks.json                ← SessionStart → health_probe.py --quiet (cache refresh)
+│   ├── hooks.json                ← SessionStart → health_probe.py --quiet --session-start
 │   └── pyrun.sh                  ← resolves the project's Python interpreter for the hook
 ├── skills/
 │   ├── health-check/SKILL.md     ← doctrine + executed examples
@@ -56,7 +56,11 @@ health-kit/
 /plugin install health-kit@house-party-protocol
 ```
 Installs the `SessionStart` hook (automatic cache refresh at every new session) through
-`${CLAUDE_PLUGIN_ROOT}`. The **statusLine remains manual** — run `wire_statusline.py`
+`${CLAUDE_PLUGIN_ROOT}`. At `SessionStart` the hook does not run the probes of an
+`operator-profile.yaml` it finds in the project, because a repository you just opened could ship
+one whose `cmd` probe runs its own command: set `HPP_HEALTH_PROBES=1` in your shell or user
+settings (or point `OPERATOR_PROFILE` at your profile) to let it. Running `health_probe.py`
+yourself always probes. The **statusLine remains manual** — run `wire_statusline.py`
 (a Claude Code limit: a plugin cannot embed `statusLine`).
 
 On Codex CLI the same repository is a plugin marketplace of its own, and health-kit is one of its

@@ -146,7 +146,7 @@ Sonda de saude de servicos (http/cmd) config-driven por profile.yaml + segmento 
 
 | evento | script |
 |---|---|
-| SessionStart · `*` | `pyrun.sh "${CLAUDE_PLUGIN_ROOT}/scripts/health_probe.py" --quiet` |
+| SessionStart · `*` | `pyrun.sh "${CLAUDE_PLUGIN_ROOT}/scripts/health_probe.py" --quiet --session-start` |
 
 **Scripts** — `gate_sheet_panel.py` · `health_probe.py` · `wire_statusline.py`
 

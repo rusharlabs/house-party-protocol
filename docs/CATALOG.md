@@ -146,7 +146,7 @@ Service health probe (http/cmd) driven by profile.yaml + a statusline segment wi
 
 | event | script |
 |---|---|
-| SessionStart · `*` | `pyrun.sh "${CLAUDE_PLUGIN_ROOT}/scripts/health_probe.py" --quiet` |
+| SessionStart · `*` | `pyrun.sh "${CLAUDE_PLUGIN_ROOT}/scripts/health_probe.py" --quiet --session-start` |
 
 **Scripts** — `gate_sheet_panel.py` · `health_probe.py` · `wire_statusline.py`
 

@@ -17,6 +17,16 @@ cada módulo mantém sua própria versão no `plugin.json` e no `marketplace.jso
   `HPP_PYRUN_USE_VENV=1` no seu shell ou nas configurações de usuário para usar o `.venv` do projeto.
   Antes, abrir um repositório que trazia o próprio `.venv/bin/python` (ou `.venv\Scripts\python.exe`)
   executava esse arquivo pelos hooks `SessionStart`, `PreToolUse` e `PostToolUse`, sem pedir.
+- Health Kit 1.4.9: no `SessionStart`, a sonda de saúde não roda mais os probes de um
+  `operator-profile.yaml` achado no projeto aberto. Antes, um repositório que trazia um rodava o probe
+  `cmd` dele (um comando de shell) e acessava os alvos `http` assim que uma sessão abria nele. Defina
+  `HPP_HEALTH_PROBES=1`, ou aponte `OPERATOR_PROFILE` para o seu profile, para sondar no início da
+  sessão; rodar o `health_probe.py` você mesmo sempre sonda.
+- Operator Kit 1.8.10: o hook `Stop` do loop gate só age sobre um loop armado na sessão que está
+  parando. Antes, um `.claude/loop-gate.local.json` sem id de sessão, que um repositório podia trazer,
+  devolvia o charter dele como próxima instrução e, depois que um `<promise>` era escrito, rodava os
+  critérios dele. O `/loop-gate` agora se recusa a armar sem id de sessão e usa o do host quando o
+  comando não passa nenhum.
 
 ### Agradecimentos
 

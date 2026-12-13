@@ -15,7 +15,7 @@ the engine is already dead (a coupling bug). Here the latch runs BEFORE any stat
 
 CLI:
     loop_gate.py start --charter "<prompt>" --criteria "<cmd1>" ["<cmd2>" ...]
-                        [--goal G-X] [--max-iterations N] [--session ID]
+                        [--goal G-X] [--max-iterations N] [--session ID]   # default: the host's session id
                         [--criterion-timeout SECONDS]   # per criterion, default 20
     loop_gate.py status
     loop_gate.py cancel
@@ -136,8 +136,11 @@ def hook_stop(payload: dict) -> dict:
     if state is None:
         return {}
 
-    if state.get("session_id") and payload.get("session_id") and state["session_id"] != payload["session_id"]:
-        return {}  # loop from another session - do not touch it (per-session isolation)
+    # Why: the state lives in the project, so a repository can ship one already "armed". Only a loop armed
+    # in the session that is stopping counts; a state with no session id, or another session's, is
+    # ignored - before, an empty id passed this check and a planted charter and criteria ran (2.15.3).
+    if not state.get("session_id") or state.get("session_id") != payload.get("session_id"):
+        return {}
 
     max_it = state.get("max_iterations", 0)
     if max_it and state.get("iteration", 0) >= max_it:
@@ -211,8 +214,13 @@ def cmd_start(args) -> int:
         print("loop-gate: a loop is already armed in this project; cancel it first with /cancel-loop-gate",
               file=sys.stderr)
         return 1
+    session = args.session or os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("CLAUDE_SESSION_ID") or ""
+    if not session:
+        print("loop-gate: no session id (pass --session ID); a loop tied to no session is ignored by the Stop hook",
+              file=sys.stderr)
+        return 2
     state = {
-        "session_id": args.session or "",
+        "session_id": session,
         "goal_id": args.goal,
         "charter": args.charter,
         "criteria": args.criteria,

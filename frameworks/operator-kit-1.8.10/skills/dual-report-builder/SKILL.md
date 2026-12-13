@@ -169,7 +169,9 @@ kit_root aponta pro operator-kit? True
 banned_phrases: ['consider it done', 'com certeza!', 'ótima pergunta', 'risco']
 ```
 <!-- executed: 2026-12-12 · exit=0 -->
-(proves `parents[2]` really resolves to `operator-kit/` — `operator-profile.yaml` exists there.)
+(run from the `operator-kit/` folder, or with `CLAUDE_PLUGIN_ROOT` pointing at it: proves the kit root
+resolves to `operator-kit/` and that the loader reads the kit's own `operator-profile.yaml`, whose
+`report.banned_phrases` has four entries; `profile.example.yaml` has the first three.)
 
 ```console
 $ python -c "

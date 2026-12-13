@@ -5,8 +5,9 @@
 // This is the COPY-install path: there is no ${CLAUDE_PLUGIN_ROOT} here, so the paths assume the
 // kit was copied to continuity-kit/ at the project root — change the folder if you copied it
 // elsewhere. Launcher: NEVER a bare "python" or "py" — a stock Mac has only python3. Every
-// command goes through hooks/pyrun.sh (the shim the plugin uses too), which runs the project's
-// .venv Python when there is one, otherwise python3 or python as the system names it.
+// command goes through hooks/pyrun.sh (the shim the plugin uses too), which runs python3 or
+// python as the system names it, and the project's .venv Python only when HPP_PYRUN_USE_VENV=1 is
+// set (HPP_PYRUN_NO_VENV=1 still turns it off).
 {
   "hooks": {
     "SessionStart": [

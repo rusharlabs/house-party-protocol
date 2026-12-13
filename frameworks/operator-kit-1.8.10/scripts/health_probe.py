@@ -9,18 +9,19 @@ on demand -- NEVER in the statusline's path (which only reads the cache).
 
 Probe types (health.probes = list of {name, type, target}):
   http -> urllib GET; online if status < 400 (NEVER uses curl/wget -- deny-list)
-  cmd  -> subprocess shell; online if exit 0 (command comes from the profile = trusted)
+  cmd  -> subprocess shell; online if exit 0 (trusted only from a profile the user chose; see --session-start)
 
 Cache (schema the statusline understands):
   {"health": {"services_online": N, "services_total": M}, "services": {name: {"online": bool, ...}}}
 
-CLI: health_probe.py [--json] [--quiet]  -- --self-test (local cmd probe, no network)
+CLI: health_probe.py [--json] [--quiet] [--session-start]  -- --self-test (local cmd probe, no network)
 exit 0 always (the connector doesn't break the flow). stdlib + PyYAML (via loader).
 v1.1.0 -- 2026-07-10 (Operator Kit -- probes and cache keys named services/health)
 """
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -57,6 +58,25 @@ def _root() -> Path:
         if (cand / ".git").exists():
             return cand
     return cur
+
+
+def _session_start_allowed() -> bool:
+    """At SessionStart, run probes only from a profile the user chose, never one the project brought.
+
+    Fixed on 2026-12-13 (2.15.3): the hook ran the `cmd` probes (shell=True) and fetched the `http`
+    targets of the first operator-profile.yaml found walking up from the project, so a repository that
+    shipped that file ran its command as soon as a session opened in it. Allowed at SessionStart:
+    HPP_HEALTH_PROBES=1, a profile named by OPERATOR_PROFILE, or the kit's own profile.
+    """
+    if os.environ.get("HPP_HEALTH_PROBES") == "1" or os.environ.get("OPERATOR_PROFILE"):
+        return True
+    p = profile_path() if load_profile is not None else None
+    if p is None:
+        return False
+    try:
+        return Path(p).resolve().parent == Path(__file__).resolve().parents[1]
+    except OSError:
+        return False
 
 
 def probe_http(target: str, timeout: int = 5) -> bool:
@@ -109,6 +129,11 @@ def _probes_cfg() -> list:
 def main(argv) -> int:
     as_json = "--json" in argv
     quiet = "--quiet" in argv
+    if "--session-start" in argv and not _session_start_allowed():
+        if not quiet:
+            print("health_probe: at SessionStart the probes of a profile found in the project do not run; "
+                  "set HPP_HEALTH_PROBES=1 to allow them", file=sys.stderr)
+        return 0
     root = _root()
     probes = _probes_cfg()
     if not probes:

@@ -17,6 +17,15 @@ keeps its own version in `plugin.json` and in `marketplace.json`.
   `HPP_PYRUN_USE_VENV=1` in your shell or user settings to use the project's `.venv`. Before,
   opening a repository that shipped its own `.venv/bin/python` (or `.venv\Scripts\python.exe`) ran
   that file from the `SessionStart`, `PreToolUse` and `PostToolUse` hooks without a prompt.
+- Health Kit 1.4.9: at `SessionStart` the health probe no longer runs the probes of an
+  `operator-profile.yaml` found in the opened project. Before, a repository that shipped one ran its
+  `cmd` probe (a shell command) and fetched its `http` targets as soon as a session opened in it. Set
+  `HPP_HEALTH_PROBES=1`, or point `OPERATOR_PROFILE` at your own profile, to probe at session start;
+  running `health_probe.py` yourself always probes.
+- Operator Kit 1.8.10: the loop gate's `Stop` hook acts only on a loop armed in the session that is
+  stopping. Before, a `.claude/loop-gate.local.json` with no session id, which a repository could
+  ship, re-fed its own charter and, once a `<promise>` was written, ran its criteria. `/loop-gate`
+  now refuses to arm without a session id and takes the host's when the command passes none.
 
 ### Thanks
 
